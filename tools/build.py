@@ -21,9 +21,9 @@ SITE = "胡瑾丹"
 
 NAV = [
     ("index.html", "首页", "home"),
+    ("about.html", "关于我", "about"),
     ("index.html#works", "主要项目", "works"),
     ("extras.html", "其他", "extras"),
-    ("about.html", "关于", "about"),
     ("life.html", "生活", "life"),
     ("contact.html", "联系", "contact"),
 ]
@@ -220,8 +220,14 @@ home_body = """
   <div class="wrap hero__main">
     <div class="hero__cols">
       <div class="hero__text">
+        <p class="hero__greet">你好，很高兴认识你</p>
         <h1>胡瑾丹<em>Jindan Hu</em></h1>
-        <p class="hero__sub">武汉纺织大学 · 数字媒体艺术。</p>
+        <p class="hero__sub">数字媒体艺术在读 · 活动策划 / 内容与视觉</p>
+        <p class="hero__intro">武汉纺织大学 2024 级。做过两场线下活动、两个产品项目——生日主题咖啡厅、校招活动、宠物殡葬网站和智能药盒。擅长把模糊的需求拆成范围、清单和能落地的流程，也习惯用数据回头看效果。</p>
+        <div class="hero__acts">
+          <a class="hero__btn" href="contact.html">联系我</a>
+          <a class="hero__btn hero__btn--plain" href="#works">看看作品</a>
+        </div>
         <div class="hero__contact">
           <span>微信</span><b>huurita_04</b>
           <span>电话</span><b>183 2704 1204</b>
@@ -776,7 +782,9 @@ about_body = """
 <section class="sec sec--tight">
   <div class="wrap">
     <div class="prose">
-      <p>我是胡瑾丹，武汉纺织大学数字媒体艺术专业在读，具备网页、海报与视频剪辑的实践经验，能独立完成从概念到成品的视觉产出。擅长把模糊需求变成范围、清单和现场流程；有活动前期宣传、推广与招募经验，能独立写文案；擅长表达与倾听，能快速理解需求并准确传达；全流程策划执行，能对活动效果做数据分析与总结；也习惯团队合作与沟通。</p>
+      <p>你好，我是一名数字媒体艺术在读的学生。</p>
+      <p>从大一开始做线下活动：两年的生日主题咖啡厅，从主题、物料到场地低消都自己盯；也在校招生部做过宣讲和展位答疑。后来做产品——宠物殡葬网站和智能药盒，一个偏体验，一个偏研究。</p>
+      <p>比起停在方案上，我更愿意把它做成能跑起来的版本。在团队里通常负责把需求拆成清单、盯进度、收尾；也习惯用数据回头看效果，而不是凭感觉下结论。</p>
     </div>
 
     <div class="rows">
