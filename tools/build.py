@@ -362,8 +362,17 @@ b2 += duo("先验证，再决定做什么", [
     "在睡眠夜灯、智能猫箱和智能药盒之间选了药盒：它是真实的家庭经历，也是普通需求，不需要“教育用户”。",
     "约 120 份问卷、8-10 人访谈，覆盖身边老人、社区老人和社区工作人员。最后只换来一句判断：独居、慢病、需要家属提醒的老人是主用户，而子女才是设备的安装者、设置者和监护者。"
 ], fig("assets/img/medicine/board.jpg", "5/4", True, "课程交付 · 展板"))
+b2 += ('<div class="wrap"><div class="mini-head rv"><p class="label">Mini Program</p>'
+       '<h3>微信小程序 · 真机跑通</h3>'
+       '<p>在微信开发者工具里编译通过的版本，下面两张是<b>真机截图</b>：左边是药盒控制页，右边是蓝牙配对页。'
+       '界面按课程展板的两个界面复刻，配色用展板原色（深墨绿 #014917 / 浅绿 #E2EFDE）。</p></div>'
+       '<div class="shot-duo rv"><figure><img src="assets/img/medicine/shot-main.jpg" alt="小程序 · 药盒控制页" loading="lazy">'
+       '<figcaption>药盒控制 · 余量 / 温湿度 / 五个定时 / 时分</figcaption></figure>'
+       '<figure><img src="assets/img/medicine/shot-ble.jpg" alt="小程序 · 蓝牙配对页" loading="lazy">'
+       '<figcaption>蓝牙配对 · 已配对 / 未配对 / 查找设备</figcaption></figure></div></div>')
+
 b2 += ('<div class="wrap"><div class="mini-head rv"><p class="label">Prototype</p>'
-       '<h3>小程序原型 · 可以直接点</h3>'
+       '<h3>同一个界面 · 网页版可以直接点</h3>'
        '<p>两个界面都还原了：<b>药盒控制</b>（余量、温湿度、五个定时、时分设置）和<b>蓝牙配对</b>（查找设备、连接状态）。'
        '手指点一下「连接蓝牙」→「查找设备」→「连接」，整条流程能走通。</p></div>'
        '<div class="mini-embed rv"><div class="mini-phone"><iframe src="mini/index.html" title="智能药盒小程序原型" loading="lazy"></iframe></div>'
