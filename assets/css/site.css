@@ -2245,3 +2245,37 @@ main figure img { cursor: zoom-in; }
 }
 
 .hero__top, .hero__main, .hero__foot { position: relative; z-index: 1; }
+
+
+/* ============ AI 参与环节 ============ */
+.ai-note {
+  margin: clamp(26px, 4vw, 40px) 0 0;
+  padding: clamp(18px, 2.6vw, 28px) clamp(20px, 3vw, 32px);
+  border-left: 2px solid var(--rose);
+  background: rgba(233, 198, 194, 0.12);
+  border-radius: 0 4px 4px 0;
+}
+.ai-note__label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.ai-note p {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--ink-2);
+  max-width: 46em;
+}
+.ai-note p + p {
+  margin-top: 0.7em;
+}
+.ai-note b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.ai-note__tail {
+  font-size: 12px !important;
+  color: var(--gray) !important;
+}
