@@ -1,3 +1,17 @@
+
+import hashlib
+
+def _v(rel):
+    """用文件内容哈希做版本号，改了就自动破缓存。"""
+    import os
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), rel), "rb") as f:
+            return hashlib.md5(f.read()).hexdigest()[:8]
+    except Exception:
+        return "1"
+
+ASSET_V = {"css": _v("assets/css/site.css"), "js": _v("assets/js/site.js")}
+
 # -*- coding: utf-8 -*-
 """生成 v3 多页面站点"""
 import io, os
@@ -65,7 +79,7 @@ def page(title, active, body, desc=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=JetBrains+Mono:wght@300;400&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@200;300;400&family=Noto+Serif+SC:wght@200;300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=%(cssv)s">
 </head>
 <body>
 
@@ -90,10 +104,10 @@ def page(title, active, body, desc=""):
   </div>
 </footer>
 
-<script src="assets/js/site.js"></script>
+<script src="assets/js/site.js?v=%(jsv)s"></script>
 </body>
 </html>
-""" % dict(title=title, desc=desc or "胡瑾丹的作品集", name=SITE, links=links, body=body)
+""" % dict(cssv=ASSET_V["css"], jsv=ASSET_V["js"], title=title, desc=desc or "胡瑾丹的作品集", name=SITE, links=links, body=body)
 
 # ---------------- 组件 ----------------
 def fig(src, ratio="4/5", contain=False, cap="", cls=""):
@@ -182,7 +196,7 @@ def pcard(no, title, en, year, claim, tags, href, chip="", small=False):
   </div>
   <p class="pcard__claim">%(claim)s</p>
   %(chips)s
-</a>""" % dict(no=no, title=title, en=en, year=year, claim=claim,
+</a>""" % dict(cssv=ASSET_V["css"], jsv=ASSET_V["js"], no=no, title=title, en=en, year=year, claim=claim,
                chips=('<div class="pcard__tags">%s</div>' % chips) if chips else "",
                href=href, chip=chip_html, media=media, small="pcard--sm" if small else "")
 
@@ -249,7 +263,7 @@ home_body = """
     </a>
   </div>
 </section>
-""" % dict(main=main_cards, more=more_cards)
+""" % dict(cssv=ASSET_V["css"], jsv=ASSET_V["js"], main=main_cards, more=more_cards)
 
 # ---------------- 案例页 ----------------
 def case_page(key, no, title, en, claim, meta, body_sections, nums_items,
@@ -273,7 +287,7 @@ def case_page(key, no, title, en, claim, meta, body_sections, nums_items,
     %(nextblock)s
   </div>
 </section>
-""" % dict(no=no, title=title, en=en, claim=claim, meta=meta_html, sections=body_sections,
+""" % dict(cssv=ASSET_V["css"], jsv=ASSET_V["js"], no=no, title=title, en=en, claim=claim, meta=meta_html, sections=body_sections,
            nums=nums(nums_items), limitsblock=('<p class="limits">' + limits_text + '</p>') if limits_text else '', prev=prev_link, next=next_link,
            nextblock=('<div class="next"><a href="%s"><small>PREV</small><strong>← 上一个</strong></a>'
                       '<a href="%s"><small>NEXT</small><strong>下一个 →</strong></a></div>' % (prev_link, next_link))
@@ -538,7 +552,7 @@ more_cards = "".join(
     <span class="pcard__en">%(en)s</span>
   </div>
   <p class="pcard__claim">%(claim)s</p>
-</a>""" % dict(no=no, title=title, en=en, claim=claim, href=href, img=img)
+</a>""" % dict(cssv=ASSET_V["css"], jsv=ASSET_V["js"], no=no, title=title, en=en, claim=claim, href=href, img=img)
     for no, title, en, claim, href, img in MORE_PAGES)
 
 extras_body = """
@@ -748,7 +762,7 @@ about_body = """
     </div>
   </div>
 </section>
-""" % dict(spark=flower(28, "#E9C6C2", "right:8%;top:34%"))
+""" % dict(cssv=ASSET_V["css"], jsv=ASSET_V["js"], spark=flower(28, "#E9C6C2", "right:8%;top:34%"))
 
 # ---------------- 生活 ----------------
 LIFE = [
