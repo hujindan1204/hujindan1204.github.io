@@ -461,7 +461,7 @@ b3 += '<div class="site-entry rv"><div><p class="label">Live Site</p>'
 b3 += "<h3>最后一程 · 网站</h3>"
 b3 += "<p>PHP + SQLite 自建，含预约、纪念档案、周边与后台管理，<b>线上在跑</b>。第一次打开会先过一遍主机的安全校验，等一两秒。</p>"
 b3 += '</div><div class="site-entry__actions">'
-b3 += '<a class="site-entry__btn" href="https://hujindan.xo.je/" target="_blank" rel="noopener">打开线上网站 <span>↗</span></a>'
+b3 += '<a class="site-entry__btn" href="https://lastjourney.xo.je/" target="_blank" rel="noopener">打开线上网站 <span>↗</span></a>'
 b3 += '<a class="site-entry__alt" href="assets/site/lastjourney/index.html" target="_blank" rel="noopener">或看静态预览（秒开）</a>'
 b3 += '</div></div>'
 b3 += "</div>"
