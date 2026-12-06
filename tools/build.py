@@ -782,6 +782,18 @@ about_body = """
       <p><b>本科 · 数字媒体艺术（2024—2028）</b>。主修用户体验、创新创业项目、视频剪辑与声音技术、视觉设计、网页设计与开发、计算机系统、摄影摄像技术、3D 建模与动画、叙事设计。</p>
       <p><b>社区志愿服务（2024.9 — 至今）</b>：每年参与社区志愿活动，慰问老人、协助组织文艺演出与运动会。</p>
     </div>
+    <div class="rows">
+      <li><span>在做的事</span><i></i><b>活动策划、品牌内容、校园项目、网页设计</b></li>
+      <li><span>擅长的</span><i></i><b>把模糊需求变成范围、清单和现场流程</b></li>
+      <li><span>课程重点</span><i></i><b>用户体验 · 网页设计与开发 · 视频剪辑 · 3D 建模</b></li>
+      <li><span>宣传与招募</span><i></i><b>活动前期宣传、推广、招募经验，能独立写文案</b></li>
+      <li><span>沟通与协作</span><i></i><b>擅长表达与倾听，能快速理解需求并准确传达</b></li>
+      <li><span>执行与复盘</span><i></i><b>全流程策划执行，能对活动效果做数据分析与总结</b></li>
+      <li><span>团队</span><i></i><b>擅长团队合作和沟通</b></li>
+      <li><span>微信</span><i></i><b>huurita_04</b></li>
+      <li><span>邮箱</span><i></i><b>850515511@qq.com</b></li>
+    </div>
+
     <h3 class="ux-sub rv" style="border-bottom:1px solid var(--hair);padding-bottom:10px">技能</h3>
     <div class="skills">
       <article class="rv">
@@ -806,17 +818,7 @@ about_body = """
       </article>
     </div>
 
-    <div class="rows">
-      <li><span>在做的事</span><i></i><b>活动策划、品牌内容、校园项目、网页设计</b></li>
-      <li><span>擅长的</span><i></i><b>把模糊需求变成范围、清单和现场流程</b></li>
-      <li><span>课程重点</span><i></i><b>用户体验 · 网页设计与开发 · 视频剪辑 · 3D 建模</b></li>
-      <li><span>宣传与招募</span><i></i><b>活动前期宣传、推广、招募经验，能独立写文案</b></li>
-      <li><span>沟通与协作</span><i></i><b>擅长表达与倾听，能快速理解需求并准确传达</b></li>
-      <li><span>执行与复盘</span><i></i><b>全流程策划执行，能对活动效果做数据分析与总结</b></li>
-      <li><span>团队</span><i></i><b>擅长团队合作和沟通</b></li>
-      <li><span>微信</span><i></i><b>huurita_04</b></li>
-      <li><span>邮箱</span><i></i><b>850515511@qq.com</b></li>
-    </div>
+
   </div>
 </section>
 """ % dict(cssv=ASSET_V["css"], jsv=ASSET_V["js"], spark=flower(28, "#E9C6C2", "right:8%;top:34%"))
