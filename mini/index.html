@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>智能药盒 · 小程序原型</title>
+<style>
+  :root{
+    --green:#2F6E5B; --green-2:#3E8A72; --mint:#E8F2EC; --line:#E4EAE6;
+    --ink:#1F2A26; --ink-2:#5B6A64; --gray:#93A19B; --paper:#F4F7F5; --white:#fff;
+    --warn:#C4623C;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    background:#DFE5E1;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);display:flex;align-items:center;justify-content:center;
+  }
+  .phone{
+    width:390px;height:844px;max-height:100vh;background:var(--paper);position:relative;
+    overflow:hidden;box-shadow:0 30px 80px rgba(20,40,32,.25);display:flex;flex-direction:column;
+  }
+  @media (max-width:430px){ .phone{width:100vw;height:100vh;box-shadow:none} }
+
+  /* 状态栏 */
+  .statusbar{
+    height:44px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+    padding:0 20px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink);
+  }
+  .statusbar span:last-child{letter-spacing:.1em}
+
+  /* 顶栏 */
+  .navbar{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+    padding:6px 20px 14px;
+  }
+  .navbar h1{font-size:20px;margin:0;font-weight:600;letter-spacing:.02em}
+  .conn{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--gray);transition:background .3s}
+  .dot.on{background:var(--green-2);box-shadow:0 0 0 3px rgba(62,138,114,.18)}
+
+  /* 滚动区 */
+  .screen{flex:1 1 auto;overflow-y:auto;padding:0 16px 18px;display:none}
+  .screen.active{display:block}
+
+  /* 卡片 */
+  .card{background:var(--white);border-radius:18px;padding:18px;margin-bottom:12px;
+    box-shadow:0 1px 2px rgba(20,40,32,.04),0 8px 24px rgba(20,40,32,.05)}
+  .card h2{font-size:13px;margin:0 0 14px;font-weight:600;color:var(--ink-2);letter-spacing:.06em}
+
+  /* 余量 */
+  .stock{display:flex;align-items:flex-end;justify-content:space-between}
+  .stock .num{font-size:44px;font-weight:200;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stock .unit{font-size:13px;color:var(--gray);margin-left:6px}
+  .stock .pill{
+    font-size:11px;padding:4px 10px;border-radius:999px;background:var(--mint);color:var(--green);
+  }
+  .bar{height:6px;border-radius:99px;background:#EDF1EF;margin-top:14px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--green-2),var(--green));
+    border-radius:99px;transition:width .8s cubic-bezier(.22,1,.36,1)}
+
+  /* 三项指标 */
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .metric{background:#F7FAF8;border-radius:14px;padding:14px 10px;text-align:center}
+  .metric b{display:block;font-size:22px;font-weight:300;font-variant-numeric:tabular-nums}
+  .metric span{display:block;font-size:11px;color:var(--gray);margin-top:4px;letter-spacing:.06em}
+
+  /* 时间段 */
+  .times{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .time{
+    border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;text-align:center;
+    font-size:11px;color:var(--ink-2);cursor:pointer;transition:.25s;
+  }
+  .time b{display:block;font-size:15px;font-weight:500;margin-top:3px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .time.on{border-color:var(--green-2);background:var(--mint)}
+  .time.on b{color:var(--green)}
+
+  /* 开关行 */
+  .row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:0;padding-top:2px}
+  .row .label{font-size:14.5px}
+  .row .label small{display:block;font-size:11.5px;color:var(--gray);margin-top:3px;font-weight:400}
+  .switch{width:50px;height:30px;border-radius:99px;background:#D9E1DD;position:relative;cursor:pointer;transition:.3s;flex:0 0 auto}
+  .switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  .switch.on{background:var(--green-2)}
+  .switch.on i{transform:translateX(20px)}
+
+  /* 时分 */
+  .stepper{display:flex;align-items:center;gap:10px}
+  .stepper button{
+    width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;
+    font-size:18px;color:var(--ink-2);cursor:pointer;line-height:1;
+  }
+  .stepper button:active{background:var(--mint)}
+  .stepper .val{min-width:46px;text-align:center;font-size:19px;font-weight:400;font-variant-numeric:tabular-nums}
+
+  /* 底部按钮 */
+  .actions{flex:0 0 auto;padding:12px 16px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;gap:10px;background:linear-gradient(transparent,var(--paper) 30%)}
+  .btn{
+    height:50px;border-radius:14px;border:0;font-size:15px;font-weight:500;cursor:pointer;
+    background:var(--green);color:#fff;letter-spacing:.02em;transition:.25s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn.ghost{background:#fff;color:var(--ink-2);border:1px solid var(--line);padding:0 22px}
+  .btn.warn{background:var(--warn)}
+
+  /* 设备列表 */
+  .dev{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+  .dev:first-of-type{border-top:0}
+  .dev .name{font-size:14.5px}
+  .dev .name small{display:block;font-size:11.5px;color:var(--gray);margin-top:3px}
+  .dev .tag{font-size:11px;padding:4px 10px;border-radius:999px;background:#F1F4F2;color:var(--gray)}
+  .dev .tag.on{background:var(--mint);color:var(--green)}
+  .dev button{font-size:12.5px;padding:7px 14px;border-radius:999px;border:1px solid var(--green-2);
+    background:#fff;color:var(--green);cursor:pointer}
+  .scanning{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--green);padding:10px 0}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--green-2);animation:pulse 1.1s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,138,114,.5)}70%{box-shadow:0 0 0 8px rgba(62,138,114,0)}100%{box-shadow:0 0 0 0 rgba(62,138,114,0)}}
+
+  /* toast */
+  .toast{
+    position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(12px);
+    background:rgba(31,42,38,.9);color:#fff;font-size:13px;padding:10px 18px;border-radius:12px;
+    opacity:0;pointer-events:none;transition:.3s;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>10:50</span><span>5G ▮▮▮</span></div>
+
+  <div class="navbar">
+    <h1 id="pageTitle">智能药盒</h1>
+    <div class="conn"><span class="dot" id="dot"></span><span id="connText">未连接</span></div>
+  </div>
+
+  <!-- 界面 1：控制 -->
+  <div class="screen active" id="screen-main">
+    <div class="card">
+      <h2>药品余量</h2>
+      <div class="stock">
+        <div><span class="num" id="stockNum">0000</span><span class="unit">粒</span></div>
+        <span class="pill" id="stockTag">请及时补充</span>
+      </div>
+      <div class="bar"><i id="stockBar"></i></div>
+    </div>
+
+    <div class="card">
+      <h2>环境与模块</h2>
+      <div class="metrics">
+        <div class="metric"><b id="temp">25</b><span>温度 ℃</span></div>
+        <div class="metric"><b id="humi">62</b><span>湿度 %</span></div>
+        <div class="metric"><b id="mod">62</b><span>模块 %</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>定时</h2>
+      <div class="times" id="times"></div>
+      <div class="row" style="margin-top:14px">
+        <div class="label">自动与定时<small>到点自动出药，也可手动触发</small></div>
+        <div class="switch on" data-switch="auto"><i></i></div>
+      </div>
+      <div class="row">
+        <div class="label">定时开关<small>关闭后今天不再响铃</small></div>
+        <div class="switch on" data-switch="alarm"><i></i></div>
+      </div>
+      <div class="row">
+        <div class="label">出药时间</div>
+        <div class="stepper">
+          <button data-step="-1" data-unit="h">−</button>
+          <span class="val"><span id="hh">12</span> 时</span>
+          <button data-step="1" data-unit="h">+</button>
+          <button data-step="-1" data-unit="m">−</button>
+          <span class="val"><span id="mm">30</span> 分</span>
+          <button data-step="1" data-unit="m">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 界面 2：蓝牙配对 -->
+  <div class="screen" id="screen-ble">
+    <div class="card">
+      <h2>已配对设备</h2>
+      <div class="dev">
+        <div class="name">智能药盒 A<small>ESP32 · 已保存</small></div>
+        <span class="tag on" id="pairedTag">未连接</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>未配对设备</h2>
+      <div id="devList"><div style="font-size:12.5px;color:var(--gray);padding:6px 0">点击下方「查找设备」开始扫描</div></div>
+      <div class="scanning" id="scanLine" style="display:none"><span class="pulse"></span>正在扫描附近的药盒…</div>
+    </div>
+  </div>
+
+  <div class="actions" id="actionsMain">
+    <button class="btn" id="btnBle">连接蓝牙</button>
+    <button class="btn ghost" id="btnExit">退出</button>
+  </div>
+  <div class="actions" id="actionsBle" style="display:none">
+    <button class="btn" id="btnScan">查找设备</button>
+    <button class="btn ghost" id="btnCancel">取消</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function(){
+  var state = { connected:false, h:12, m:30, stock:0, times:[8,12,18,21,22] };
+
+  var $ = function(s){ return document.querySelector(s); };
+  function toast(msg){
+    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._t); t._t = setTimeout(function(){ t.classList.remove("show"); }, 1600);
+  }
+
+  /* 时间段 */
+  var timesEl = $("#times");
+  state.times.forEach(function(v, i){
+    var d = document.createElement("div");
+    d.className = "time on";
+    d.innerHTML = "时间" + (i+1) + "<b>" + String(v).padStart(2,"0") + ":00</b>";
+    d.onclick = function(){ d.classList.toggle("on"); };
+    timesEl.appendChild(d);
+  });
+
+  /* 开关 */
+  document.querySelectorAll(".switch").forEach(function(sw){
+    sw.onclick = function(){ sw.classList.toggle("on"); };
+  });
+
+  /* 时分 */
+  document.querySelectorAll(".stepper button").forEach(function(b){
+    b.onclick = function(){
+      var d = +b.dataset.step, u = b.dataset.unit;
+      if(u === "h"){ state.h = (state.h + d + 24) % 24; $("#hh").textContent = String(state.h).padStart(2,"0"); }
+      else { state.m = (state.m + d + 60) % 60; $("#mm").textContent = String(state.m).padStart(2,"0"); }
+    };
+  });
+
+  /* 页面切换 */
+  function show(which){
+    $("#screen-main").classList.toggle("active", which === "main");
+    $("#screen-ble").classList.toggle("active", which === "ble");
+    $("#actionsMain").style.display = which === "main" ? "grid" : "none";
+    $("#actionsBle").style.display = which === "ble" ? "grid" : "none";
+    $("#pageTitle").textContent = which === "main" ? "智能药盒" : "蓝牙配对";
+  }
+
+  /* 连接状态 */
+  function setConn(on){
+    state.connected = on;
+    $("#dot").classList.toggle("on", on);
+    $("#connText").textContent = on ? "已连接" : "未连接";
+    $("#pairedTag").textContent = on ? "已连接" : "未连接";
+    $("#pairedTag").classList.toggle("on", on);
+    $("#btnBle").textContent = on ? "断开蓝牙" : "连接蓝牙";
+    if(on){ $("#temp").textContent = 25; $("#humi").textContent = 62; $("#mod").textContent = 62;
+      $("#stockNum").textContent = "0068"; $("#stockBar").style.width = "68%";
+      $("#stockTag").textContent = "余量正常"; }
+    else { $("#stockNum").textContent = "0000"; $("#stockBar").style.width = "0%";
+      $("#stockTag").textContent = "请及时补充"; }
+  }
+
+  $("#btnBle").onclick = function(){
+    if(state.connected){ setConn(false); toast("已断开连接"); }
+    else { show("ble"); }
+  };
+  $("#btnExit").onclick = function(){ toast("模拟小程序：退出需在真机中关闭"); };
+  $("#btnCancel").onclick = function(){ show("main"); };
+
+  $("#btnScan").onclick = function(){
+    $("#scanLine").style.display = "flex";
+    $("#devList").innerHTML = '<div style="font-size:12.5px;color:var(--gray);padding:6px 0">查找中…</div>';
+    setTimeout(function(){
+      $("#scanLine").style.display = "none";
+      $("#devList").innerHTML = "";
+      var dev = document.createElement("div");
+      dev.className = "dev";
+      dev.innerHTML = '<div class="name">药盒-A7F2<small>信号 -46 dBm</small></div><button>连接</button>';
+      dev.querySelector("button").onclick = function(){
+        dev.querySelector("button").textContent = "连接中…";
+        setTimeout(function(){ setConn(true); show("main"); toast("已连接 药盒-A7F2"); }, 700);
+      };
+      $("#devList").appendChild(dev);
+    }, 1600);
+  };
+
+  setConn(false);
+})();
+</script>
+</body>
+</html>
