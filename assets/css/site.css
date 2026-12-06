@@ -5,17 +5,18 @@
 
 :root {
   --paper: #fcf4e7;
-  --paper-2: #f7eedd;
-  --ink: #2c2521;
-  --ink-2: #4d3b33;
-  --gray: #8e7a6b;
-  --hair: #e8d9c4;
-  --rose: #d8b097;
-  --accent: #a9755a;
-  --sage: #c9b39c;
-  --sky: #a98b75;
-  --wine: #7a4a37;
+  --paper-2: #f8f0e5;
+  --ink: #2d2322;
+  --ink-2: #4a3f3d;
+  --gray: #8c807e;
+  --hair: rgba(45, 35, 34, 0.26);
+  --rose: #c9aeaf;
+  --accent: #9e7b81;
+  --sage: #bdb3b1;
+  --sky: #bdb3b1;
+  --wine: #6e5358;
   --butter: #f0e2c9;
+  --line: #2d2322;
 
   --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
   --latin: "Cormorant Garamond", Georgia, serif;
@@ -26,7 +27,7 @@
   --pad: clamp(20px, 5vw, 72px);
   --maxw: 1200px;
   --nav-h: 68px;
-  --soft: 0 30px 60px -46px rgba(63, 33, 28, 0.55);
+  --soft: 0 30px 60px -46px rgba(45, 35, 34, 0.55);
 }
 
 *,
@@ -159,7 +160,7 @@ body::after {
   background-size: 26px 26px;
 }
 .dots--faint {
-  background-image: radial-gradient(rgba(169, 117, 90, 0.35) 1.6px, transparent 1.8px);
+  background-image: radial-gradient(rgba(158, 123, 129, 0.35) 1.6px, transparent 1.8px);
   background-size: 22px 22px;
 }
 
@@ -186,11 +187,11 @@ body::after {
   height: 26px;
   transform: translateX(-50%) rotate(-2.4deg);
   background-color: rgba(255, 253, 249, 0.72);
-  background-image: radial-gradient(rgba(169, 117, 90, 0.5) 1.5px, transparent 1.6px);
+  background-image: radial-gradient(rgba(158, 123, 129, 0.5) 1.5px, transparent 1.6px);
   background-size: 9px 9px;
   border-left: 1px dashed rgba(62, 55, 51, 0.12);
   border-right: 1px dashed rgba(62, 55, 51, 0.12);
-  box-shadow: 0 2px 6px rgba(63, 33, 28, 0.08);
+  box-shadow: 0 2px 6px rgba(45, 35, 34, 0.08);
   z-index: 2;
 }
 
@@ -298,7 +299,7 @@ body::after {
   width: 66vw;
   height: 66vw;
   pointer-events: none;
-  background: radial-gradient(circle at 60% 40%, rgba(216, 176, 151, 0.5), rgba(243, 227, 198, 0.22) 45%, transparent 70%);
+  background: radial-gradient(circle at 60% 40%, rgba(201, 174, 175, 0.5), rgba(243, 227, 198, 0.22) 45%, transparent 70%);
 }
 .hero__dots {
   position: absolute;
@@ -1426,7 +1427,7 @@ body::after {
   justify-items: center;
   gap: 16px;
   text-align: center;
-  background-image: radial-gradient(rgba(216, 176, 151, 0.22) 1.6px, transparent 1.8px);
+  background-image: radial-gradient(rgba(201, 174, 175, 0.22) 1.6px, transparent 1.8px);
   background-size: 22px 22px;
 }
 .stage__kicker {
@@ -1557,7 +1558,7 @@ body::after {
 }
 .pcard:hover .pcard__cover {
   transform: translateY(-5px);
-  box-shadow: 0 34px 64px -44px rgba(63, 33, 28, 0.65);
+  box-shadow: 0 34px 64px -44px rgba(45, 35, 34, 0.65);
 }
 .pcard__no,
 .pcard__year {
@@ -1584,7 +1585,7 @@ body::after {
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid var(--paper);
-  box-shadow: 0 10px 24px -14px rgba(63, 33, 28, 0.6);
+  box-shadow: 0 10px 24px -14px rgba(45, 35, 34, 0.6);
   opacity: 0.95;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1980,7 +1981,7 @@ body::after {
 }
 .more-entry:hover {
   border-color: var(--sky);
-  background: rgba(169, 139, 117, 0.08);
+  background: rgba(189, 179, 177, 0.08);
 }
 .more-entry__go {
   color: var(--sky);
@@ -2001,7 +2002,7 @@ body::after {
   padding: clamp(20px, 3vw, 32px);
   border: 1px solid var(--hair);
   border-radius: 4px;
-  background: rgba(169, 139, 117, 0.07);
+  background: rgba(189, 179, 177, 0.07);
 }
 .site-entry h3 {
   font-family: var(--serif);
@@ -2252,7 +2253,7 @@ main figure img { cursor: zoom-in; }
   margin: clamp(26px, 4vw, 40px) 0 0;
   padding: clamp(18px, 2.6vw, 28px) clamp(20px, 3vw, 32px);
   border-left: 2px solid var(--rose);
-  background: rgba(216, 176, 151, 0.12);
+  background: rgba(201, 174, 175, 0.12);
   border-radius: 0 4px 4px 0;
 }
 .ai-note__label {
@@ -2322,7 +2323,7 @@ main figure img { cursor: zoom-in; }
 .mini-side code {
   font-family: var(--mono);
   font-size: 11px;
-  background: rgba(216, 176, 151, 0.22);
+  background: rgba(201, 174, 175, 0.22);
   padding: 1px 6px;
   border-radius: 3px;
 }
@@ -2366,4 +2367,33 @@ main figure img { cursor: zoom-in; }
 /* 技能卡片为奇数个时，最后一张占满整行 */
 .skills article:last-child:nth-child(odd) {
   grid-column: 1 / -1;
+}
+
+
+/* 结构性边框用深色 #2D2322（分隔线仍是浅色 hairline，避免满屏网格） */
+.pcard__cover,
+.pcard--sm .pcard__cover,
+.site-entry,
+.more-entry,
+.longfig__box,
+.shot-duo img,
+.mini-phone,
+.stage,
+.cv-btn,
+.chip,
+.lang-switch,
+.nav__toggle,
+.site-entry__btn,
+.skills article {
+  border-color: var(--line) !important;
+}
+
+
+/* 主要项目卡片也给一圈深色描边，和暖灰点缀形成纸感 */
+.pcard__cover {
+  border: 1px solid var(--line);
+  background: transparent;
+}
+.pcard:hover .pcard__cover {
+  border-color: var(--accent);
 }
