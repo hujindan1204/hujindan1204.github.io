@@ -282,7 +282,10 @@ def case_page(key, no, title, en, claim, meta, body_sections, nums_items,
 """ % dict(cssv=ASSET_V["css"], jsv=ASSET_V["js"], no=no, title=title, en=en, claim=claim, meta=meta_html, sections=body_sections,
            nums=nums(nums_items), limitsblock=('<p class="limits">' + limits_text + '</p>') if limits_text else '', prev=prev_link, next=next_link,
            nextblock=('<div class="next"><a href="%s"><small>PREV</small><strong>← 上一个</strong></a>'
-                      '<a href="%s"><small>NEXT</small><strong>下一个 →</strong></a></div>' % (prev_link, next_link))
+                      '<a href="%s"><small>%s</small><strong>%s</strong></a></div>'
+                      % (prev_link, next_link,
+                         "BACK" if next_link == "works.html" else "NEXT",
+                         "回到主要项目 →" if next_link == "works.html" else "下一个 →"))
                      if show_next else '')
     return page("%s · 胡瑾丹" % title, "", body, claim)
 
@@ -580,7 +583,7 @@ case_campus = case_page(
      ("300+", "人次", "现场接待", "咨询台答疑，招生办台账"),
      ("260+", "条", "录入意向", "另有 180+ 高意向生源")],
     "",
-    "work-medicine.html", "work-birthday.html")
+    "work-medicine.html", "works.html")
 
 # ---------------- 其他项目（卡片 → 独立页） ----------------
 MORE_PAGES = [
