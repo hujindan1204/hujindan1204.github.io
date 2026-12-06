@@ -2430,3 +2430,43 @@ main figure img { cursor: zoom-in; }
   .deco--berry { width: 30px; right: 12px; top: 8%; }
   .deco--choco { width: 32px; right: 8px; top: 34%; }
 }
+
+
+/* ============ 蛋糕层分隔：草莓 / 可可 / 焦糖 ============ */
+.cake-rule {
+  height: 5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg,
+    var(--accent) 0 34%,
+    #6b4632 34% 67%,
+    var(--yellow) 67% 100%);
+  opacity: 0.85;
+  margin: clamp(28px, 4vw, 48px) 0 clamp(10px, 2vw, 18px);
+}
+.cake-rule--short {
+  width: clamp(90px, 12vw, 150px);
+}
+
+/* 纸上的一点糖粒纹理 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(rgba(196, 120, 127, 0.10) 1px, transparent 1.4px),
+    radial-gradient(rgba(58, 42, 38, 0.07) 1px, transparent 1.4px);
+  background-size: 26px 26px, 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+
+.sec-note {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--gray);
+  max-width: 30em;
+}

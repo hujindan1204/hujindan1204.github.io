@@ -242,12 +242,15 @@ home_body = """
   </div>
 </section>
 
+<div class="wrap"><div class="cake-rule rv"></div></div>
+
 <section class="sec" id="works">
   <div class="wrap">
     <div class="sec-head">
       <div>
         <p class="label">Main / 04</p>
         <h2>主要项目</h2>
+        <p class="sec-note">两个活动、两个产品——各自的问题、我的判断，和最后的结果。</p>
       </div>
     </div>
     <div class="pcards">%(main)s</div>
