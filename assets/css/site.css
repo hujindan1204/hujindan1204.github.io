@@ -2700,3 +2700,27 @@ body::after {
 @media (max-width: 640px) {
   .next-page { align-items: flex-start; }
 }
+
+
+/* 首屏文字链入口 */
+.hero__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--choco);
+  border-bottom: 1px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.hero__link span {
+  font-family: var(--latin);
+  font-size: 15px;
+  transition: transform 0.35s ease;
+}
+.hero__link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.hero__link:hover span { transform: translateX(4px); }

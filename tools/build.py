@@ -228,7 +228,7 @@ home_body = """
         <p class="hero__intro">武汉纺织大学 2024 级。做过两场线下活动、两个产品项目——生日主题咖啡厅、校招活动、宠物殡葬网站和智能药盒。擅长把模糊的需求拆成范围、清单和能落地的流程，也习惯用数据回头看效果。</p>
         <div class="hero__acts">
           <a class="hero__btn" href="contact.html">联系我</a>
-          <a class="hero__btn hero__btn--plain" href="works.html">看看作品</a>
+          <a class="hero__link" href="about.html">关于我 <span>→</span></a>
         </div>
         <div class="hero__contact">
           <span>微信</span><b>huurita_04</b>
@@ -989,7 +989,7 @@ ORDER = [
 _order_map = {k: i for i, (k, _) in enumerate(ORDER)}
 
 def next_nav(name):
-    if name not in _order_map:
+    if name not in _order_map or name == "index.html":
         return ""
     i = _order_map[name]
     nxt, label = ORDER[(i + 1) % len(ORDER)]
