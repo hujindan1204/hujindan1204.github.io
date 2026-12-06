@@ -615,7 +615,7 @@ small_ai = """
       <video src="assets/video/ai-film.mp4" poster="assets/img/ai-film-poster.jpg" controls preload="metadata" playsinline></video>
     </figure>
     <div class="prose" style="margin-top:32px">
-      <p>先定节奏，再补镜头：把两分钟拆成五段，每段一句旁白，然后按句子生成画面，最后统一调色和配乐。</p>
+      <p>先定节奏，再补镜头：把两分钟拆成五段，每段一句旁白，然后用 <b>Seedance</b> 逐段生成画面（写提示词控制镜头、光线和运动方向，一次不行就重跑），最后统一调色、配乐、卡点剪辑。</p><p><b>工具：</b>Seedance 等视频生成模型出素材，剪映完成剪辑与调色；脚本、分镜和节奏由我自己定。</p>
     </div>
   </div>
 </section>
@@ -777,6 +777,10 @@ about_body = """
       <article class="rv" style="--d:180ms">
         <h4>办公工具</h4>
         <p>Word、Excel、PPT。擅长整理、数据统计、输出汇报材料。</p>
+      </article>
+      <article class="rv" style="--d:240ms">
+        <h4>AI 工具</h4>
+        <p>熟练使用 ChatGPT、DeepSeek、Codex 等 AI 工具，用于资料整理、结构梳理、代码与文案初稿；也用 Seedance 等视频生成工具产出短片素材。</p>
       </article>
     </div>
 

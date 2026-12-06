@@ -2361,3 +2361,9 @@ main figure img { cursor: zoom-in; }
 @media (max-width: 600px) {
   .shot-duo { grid-template-columns: 1fr; max-width: 340px; }
 }
+
+
+/* 技能卡片为奇数个时，最后一张占满整行 */
+.skills article:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
