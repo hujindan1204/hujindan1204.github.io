@@ -94,6 +94,8 @@ def page(title, active, body, desc=""):
 %(body)s
 </main>
 
+%(nextnav)s
+
 <footer class="foot">
   <div class="foot__dots dots" aria-hidden="true"></div>
   <div class="wrap">
@@ -108,7 +110,7 @@ def page(title, active, body, desc=""):
 <script src="assets/js/site.js?v=%(jsv)s"></script>
 </body>
 </html>
-""" % dict(cssv=ASSET_V["css"], jsv=ASSET_V["js"], title=title, desc=desc or "胡瑾丹的作品集", name=SITE, links=links, body=body)
+""" % dict(cssv=ASSET_V["css"], jsv=ASSET_V["js"], title=title, desc=desc or "胡瑾丹的作品集", name=SITE, links=links, body=body, nextnav="<!--NEXTNAV-->")
 
 # ---------------- 组件 ----------------
 def fig(src, ratio="4/5", contain=False, cap="", cls=""):
@@ -250,31 +252,9 @@ home_body = """
 
 
 
-<section class="sec sec--tight" id="main-entry">
-  <div class="wrap">
-    <a class="more-entry rv" href="works.html">
-      <div class="more-entry__text">
-        <p class="label">Selected / 04</p>
-        <h2>主要项目</h2>
-        <p>生日咖啡厅 · 宠物殡葬网站 · 智能药盒 · 校招生</p>
-      </div>
-      <span class="more-entry__go">看全部 <i>→</i></span>
-    </a>
-  </div>
-</section>
 
-<section class="sec sec--tight" id="more">
-  <div class="wrap">
-    <a class="more-entry rv" href="extras.html">
-      <div class="more-entry__text">
-        <p class="label">More / 05</p>
-        <h2>其他项目</h2>
-        <p>社会调研 · AI 短片 · 2D 游戏 · 黄清直贡 · 粉丝网站</p>
-      </div>
-      <span class="more-entry__go">看全部 <i>→</i></span>
-    </a>
-  </div>
-</section>
+
+
 """ % dict(cssv=ASSET_V["css"], jsv=ASSET_V["js"], main=main_cards, more=more_cards)
 
 # ---------------- 案例页 ----------------
@@ -998,6 +978,28 @@ pages = {
     "small-fan.html": page("ENHYPEN 粉丝站 · 胡瑾丹", "extras", small_fan),
 }
 
+ORDER = [
+    ("index.html", "首页"),
+    ("about.html", "关于我"),
+    ("works.html", "主要项目"),
+    ("extras.html", "其他项目"),
+    ("life.html", "生活"),
+    ("contact.html", "联系"),
+]
+_order_map = {k: i for i, (k, _) in enumerate(ORDER)}
+
+def next_nav(name):
+    if name not in _order_map:
+        return ""
+    i = _order_map[name]
+    nxt, label = ORDER[(i + 1) % len(ORDER)]
+    tag = "回到首页" if nxt == "index.html" else "下一页"
+    return ('<section class="sec sec--tight"><div class="wrap">'
+            '<a class="next-page rv" href="%s"><span class="next-page__hint">%s</span>'
+            '<span class="next-page__name">%s<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+            '</a></div></section>') % (nxt, tag, label)
+
 for name, html in pages.items():
+    html = html.replace("<!--NEXTNAV-->", next_nav(name))
     io.open(os.path.join(OUT, name), "w", encoding="utf-8").write(html)
     print("%-22s %6d bytes" % (name, len(html.encode("utf-8"))))
