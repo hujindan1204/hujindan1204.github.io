@@ -329,6 +329,8 @@ b1 += ('<div class="wrap"><div class="longset-head rv"><h2>曝光不是买来的
        '后来还做了<b>跨城交换</b>——南京场帮武汉点赞，武汉场帮南京点赞。</p>'
        '<p>结果：社群第一年 400+ 人、第二年 200+ 人；现场每年约 150 人。</p></div></div>')
 
+b1 += mosaic([("assets/img/birthday/screen-1.jpg", 6, "3/4", True, "应援帖 · 返图")])
+
 b1 += mosaic([
     ("assets/img/birthday/record-2.jpg", 4, "4/5", False, "现场记录 01"),
     ("assets/img/birthday/record-3.jpg", 4, "4/5", False, "现场记录 02"),
