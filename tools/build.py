@@ -257,7 +257,7 @@ home_body = """
     <a class="more-entry rv" href="extras.html">
       <div class="more-entry__text">
         <p class="label">More / 05</p>
-        <h2>其他小项目</h2>
+        <h2>其他项目</h2>
         <p>社会调研 · AI 短片 · 2D 游戏 · 黄清直贡 · 粉丝网站</p>
       </div>
       <span class="more-entry__go">看全部 <i>→</i></span>
@@ -603,7 +603,7 @@ extras_body = """
 <section class="page-head">
   <div class="wrap">
     <p class="label">More</p>
-    <h1>其他小项目</h1>
+    <h1>其他项目</h1>
   </div>
 </section>
 <section class="sec sec--tight">
@@ -950,7 +950,7 @@ pages = {
     "work-medicine.html": case_medicine,
     "work-journey.html": case_journey,
     "work-campus.html": case_campus,
-    "extras.html": page("其他小项目 · 胡瑾丹", "extras", extras_body),
+    "extras.html": page("其他项目 · 胡瑾丹", "extras", extras_body),
     "about.html": page("关于 · 胡瑾丹", "about", about_body),
     "life.html": page("生活 · 胡瑾丹", "life", life_body),
     "contact.html": page("联系 · 胡瑾丹", "contact", contact_body),
