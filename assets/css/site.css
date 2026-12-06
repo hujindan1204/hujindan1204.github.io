@@ -2163,3 +2163,85 @@ body::after {
     align-items: flex-start;
   }
 }
+
+
+/* ============ 图片灯箱 ============ */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(38, 32, 29, 0.92);
+  backdrop-filter: blur(6px);
+  padding: clamp(14px, 3vw, 40px);
+}
+.lb.is-on {
+  display: flex;
+  animation: lbIn 0.35s ease;
+}
+@keyframes lbIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.lb__fig {
+  margin: 0;
+  max-width: min(1100px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.lb__fig img {
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  background: #fff;
+}
+.lb__fig figcaption {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: rgba(251, 247, 242, 0.72);
+}
+.lb__close,
+.lb__nav {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  color: rgba(251, 247, 242, 0.8);
+  cursor: pointer;
+  font-size: 30px;
+  line-height: 1;
+  padding: 10px 14px;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+.lb__close:hover, .lb__nav:hover { color: #fff; }
+.lb__close { top: 18px; right: 20px; font-size: 34px; }
+.lb__nav--prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.lb__nav--next { right: 12px; top: 50%; transform: translateY(-50%); }
+.lb__nav--prev:hover { transform: translateY(-50%) translateX(-3px); }
+.lb__nav--next:hover { transform: translateY(-50%) translateX(3px); }
+body.lb-open { overflow: hidden; }
+
+/* 可点击的图片 */
+main figure img { cursor: zoom-in; }
+
+/* ============ 首屏波点画布 ============ */
+.hero { position: relative; }
+.hero__dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero > * { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__dots { display: none; }
+}

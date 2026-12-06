@@ -106,4 +106,154 @@
   onNav();
   window.addEventListener("load", function () { checkReveal(); checkNums(); });
   setTimeout(function () { checkReveal(); checkNums(); }, 500);
+
+  /* ---------------------------------------------------------------- 灯箱 */
+  var lb = null, lbImgs = [], lbIndex = 0;
+  function canZoom(img) {
+    if (!img || img.closest("a") || img.classList.contains("stk") || img.classList.contains("pcard__chip")) return false;
+    if (img.classList.contains("pcard__media-img")) return false;
+    var fig = img.closest("figure, .ph, .pcard__media");
+    return !!fig;
+  }
+  function captionOf(img) {
+    var fig = img.closest("figure");
+    var cap = fig && fig.querySelector("figcaption");
+    return cap ? cap.textContent.trim() : (img.getAttribute("alt") || "");
+  }
+  function buildLightbox() {
+    if (lb) return lb;
+    lb = document.createElement("div");
+    lb.className = "lb";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.innerHTML = '<button class="lb__close" aria-label="关闭">×</button>' +
+                   '<button class="lb__nav lb__nav--prev" aria-label="上一张">‹</button>' +
+                   '<figure class="lb__fig"><img alt=""><figcaption></figcaption></figure>' +
+                   '<button class="lb__nav lb__nav--next" aria-label="下一张">›</button>';
+    document.body.appendChild(lb);
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb || e.target.classList.contains("lb__close")) closeLightbox();
+      else if (e.target.classList.contains("lb__nav--prev")) stepLightbox(-1);
+      else if (e.target.classList.contains("lb__nav--next")) stepLightbox(1);
+    });
+    return lb;
+  }
+  function openLightbox(img) {
+    lbImgs = $$("main img").filter(canZoom);
+    lbIndex = lbImgs.indexOf(img);
+    if (lbIndex < 0) return;
+    buildLightbox();
+    renderLightbox();
+    lb.classList.add("is-on");
+    document.body.classList.add("lb-open");
+  }
+  function renderLightbox() {
+    var img = lbImgs[lbIndex];
+    if (!img) return;
+    var big = lb.querySelector(".lb__fig img");
+    big.src = img.currentSrc || img.src;
+    big.alt = img.getAttribute("alt") || "";
+    lb.querySelector(".lb__fig figcaption").textContent = captionOf(img);
+    lb.querySelector(".lb__nav--prev").style.visibility = lbImgs.length > 1 ? "visible" : "hidden";
+    lb.querySelector(".lb__nav--next").style.visibility = lbImgs.length > 1 ? "visible" : "hidden";
+  }
+  function stepLightbox(d) {
+    if (!lbImgs.length) return;
+    lbIndex = (lbIndex + d + lbImgs.length) % lbImgs.length;
+    renderLightbox();
+  }
+  function closeLightbox() {
+    if (!lb) return;
+    lb.classList.remove("is-on");
+    document.body.classList.remove("lb-open");
+  }
+  document.addEventListener("click", function (e) {
+    var img = e.target.closest && e.target.closest("main img");
+    if (img && canZoom(img)) { e.preventDefault(); openLightbox(img); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!lb || !lb.classList.contains("is-on")) return;
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft") stepLightbox(-1);
+    else if (e.key === "ArrowRight") stepLightbox(1);
+  });
+
+  /* ------------------------------------------------------------ 卡片微倾斜 */
+  if (!reduce && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    $$(".pcard").forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(900px) rotateX(" + (-py * 4).toFixed(2) + "deg) rotateY(" +
+          (px * 5).toFixed(2) + "deg) translateY(-4px)";
+      });
+      card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+    });
+  }
+
+  /* ------------------------------------------------------- 首屏波点跟随鼠标 */
+  var hero = $(".hero");
+  if (hero && !reduce) {
+    var cv = document.createElement("canvas");
+    cv.className = "hero__dots";
+    cv.setAttribute("aria-hidden", "true");
+    hero.insertBefore(cv, hero.firstChild);
+    var ctx = cv.getContext("2d");
+    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var mx = -9999, my = -9999, dots = [], raf = 0;
+
+    function layout() {
+      var r = hero.getBoundingClientRect();
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.style.width = W + "px"; cv.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dots = [];
+      /* 自适应点距：控制在 1100 个点左右，低端机也不卡 */
+      var gap = Math.max(W < 700 ? 30 : 26, Math.ceil(Math.sqrt((W * H) / 1100)));
+      for (var y = gap; y < H; y += gap) {
+        for (var x = gap; x < W; x += gap) dots.push({ x: x, y: y, ox: 0, oy: 0 });
+      }
+    }
+    var visible = true;
+    function inView() {
+      var r = hero.getBoundingClientRect();
+      visible = r.bottom > -200 && r.top < window.innerHeight + 200;
+    }
+    window.addEventListener("scroll", inView, { passive: true });
+    function draw() {
+      if (!visible || document.hidden) { raf = requestAnimationFrame(draw); return; }
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i], dx = d.x - mx, dy = d.y - my;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        var near = dist < 130 ? (1 - dist / 130) : 0;
+        var tx = near ? (dx / (dist || 1)) * near * 9 : 0;
+        var ty = near ? (dy / (dist || 1)) * near * 9 : 0;
+        d.ox += (tx - d.ox) * 0.16;
+        d.oy += (ty - d.oy) * 0.16;
+        var rr = 1.5 + near * 1.5;
+        ctx.beginPath();
+        ctx.arc(d.x + d.ox, d.y + d.oy, rr, 0, Math.PI * 2);
+        ctx.fillStyle = near > 0.02
+          ? "rgba(201,130,140," + (0.16 + near * 0.55).toFixed(3) + ")"
+          : "rgba(62,55,51,0.13)";
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(draw);
+    }
+    hero.addEventListener("mousemove", function (e) {
+      var r = hero.getBoundingClientRect();
+      mx = e.clientX - r.left; my = e.clientY - r.top;
+    });
+    hero.addEventListener("mouseleave", function () { mx = -9999; my = -9999; });
+    layout();
+    draw();
+    var rt;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt); rt = setTimeout(layout, 200);
+    });
+  }
+
 })();
