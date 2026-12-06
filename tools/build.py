@@ -860,83 +860,38 @@ game_body = """
   <div class="wrap">
     <p class="label">Game</p>
     <h1>LeapFate</h1>
-    <p>Unity 做的横版解谜，课程项目。下面可以先看演示；如果导出过 WebGL 构建，会直接变成可玩的。</p>
+    <p>Unity 做的横版解谜，课程项目。下面是游戏录屏，能直接播。</p>
   </div>
 </section>
 <section class="sec sec--tight">
   <div class="wrap">
     <div class="stage" id="stage">
       <div class="stage__poster" id="poster" style="background-image:linear-gradient(rgba(36,31,29,.35),rgba(36,31,29,.55)),url(assets/img/game-poster.jpg);background-size:cover;background-position:center">
-        <p class="stage__kicker">UNITY · 2D · 可玩</p>
-        <button class="stage__play" id="btnPlay" aria-label="开始试玩"><span>▶</span></button>
-        <p class="stage__hint" id="hint">开始试玩</p>
+        <p class="stage__kicker">UNITY · 2D · 录屏</p>
+        <button class="stage__play" id="btnPlay" aria-label="播放演示"><span>▶</span></button>
+        <p class="stage__hint" id="hint">播放演示</p>
       </div>
     </div>
-    <div class="stage__actions">
-      <button class="stage__btn" id="btnVideo">看演示视频</button>
-      <button class="stage__btn stage__btn--plain" id="btnGame">直接载入游戏</button>
-    </div>
-    <p class="limits" id="stageNote">
-      提示：Unity 的 WebGL 构建不能直接双击打开（浏览器会拦 .wasm），双击文件夹里的
-      <b>启动本地预览.bat</b>，或者在线上托管后访问。没有 WebGL 构建时，这里只播演示视频。
-    </p>
+    <p class="limits">录屏是课程项目的实际跑通版本；WebGL 在线试玩没有导出，所以这里只放视频。</p>
   </div>
 </section>
 
 <script>
 (function(){
-  var BUILD = "games/leapfate/index.html";
   var VIDEO = "assets/video/leapfate.mp4";
   var stage = document.getElementById("stage");
-  var hint = document.getElementById("hint");
-  var note = document.getElementById("stageNote");
-
-  function clearStage() { stage.innerHTML = ""; }
-
-  function playVideo() {
-    clearStage();
+  var btn = document.getElementById("btnPlay");
+  if (!stage || !btn) return;
+  btn.addEventListener("click", function(){
+    stage.innerHTML = "";
     var v = document.createElement("video");
-    v.src = VIDEO; v.controls = true; v.autoplay = true; v.playsInline = true;
+    v.src = VIDEO;
+    v.controls = true;
+    v.autoplay = true;
+    v.playsInline = true;
     v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000";
     stage.appendChild(v);
-    note.innerHTML = "这是游戏录屏。想看真的可玩版本，需要把 Unity 的 WebGL 构建导出到 <b>games/leapfate/</b>。";
-  }
-
-  function loadGame() {
-    if (location.protocol === "file:") {
-      hint.textContent = "本地双击打不开，先运行 启动本地预览.bat";
-      note.innerHTML = "Unity 的 WebGL 构建在 <b>file://</b> 下跑不起来（浏览器限制）。双击文件夹里的 <b>启动本地预览.bat</b>，等它提示后再打开 http://localhost:8000/play-2d.html。";
-      return;
-    }
-    clearStage();
-    var f = document.createElement("iframe");
-    f.src = BUILD;
-    f.title = "LeapFate";
-    f.allow = "fullscreen; autoplay";
-    f.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0";
-    stage.appendChild(f);
-    note.innerHTML = "第一次加载要下十几兆，耐心等一下。全屏可以点游戏画面右下角。";
-  }
-
-  function checkBuild() {
-    return fetch(BUILD).then(function (r) { return r.ok; }).catch(function () { return false; });
-  }
-
-  function tryPlay() {
-    hint.textContent = "正在检查构建…";
-    checkBuild().then(function (ok) {
-      if (ok) { loadGame(); }
-      else {
-        hint.textContent = "还没导出 WebGL 构建，先看演示";
-        note.innerHTML = "没找到 <b>games/leapfate/index.html</b>。想看可玩版本，把 Unity 导出的 WebGL 构建放进那个文件夹就行；现在先给你看演示视频。";
-        playVideo();
-      }
-    });
-  }
-
-  document.getElementById("btnPlay").addEventListener("click", tryPlay);
-  document.getElementById("btnVideo").addEventListener("click", playVideo);
-  document.getElementById("btnGame").addEventListener("click", loadGame);
+  });
 })();
 </script>
 """
