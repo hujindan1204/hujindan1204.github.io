@@ -22,7 +22,7 @@ SITE = "胡瑾丹"
 NAV = [
     ("index.html", "首页", "home"),
     ("about.html", "关于我", "about"),
-    ("index.html#works", "主要项目", "works"),
+    ("works.html", "主要项目", "works"),
     ("extras.html", "其他", "extras"),
     ("life.html", "生活", "life"),
     ("contact.html", "联系", "contact"),
@@ -226,7 +226,7 @@ home_body = """
         <p class="hero__intro">武汉纺织大学 2024 级。做过两场线下活动、两个产品项目——生日主题咖啡厅、校招活动、宠物殡葬网站和智能药盒。擅长把模糊的需求拆成范围、清单和能落地的流程，也习惯用数据回头看效果。</p>
         <div class="hero__acts">
           <a class="hero__btn" href="contact.html">联系我</a>
-          <a class="hero__btn hero__btn--plain" href="#works">看看作品</a>
+          <a class="hero__btn hero__btn--plain" href="works.html">看看作品</a>
         </div>
         <div class="hero__contact">
           <span>微信</span><b>huurita_04</b>
@@ -248,16 +248,18 @@ home_body = """
   </div>
 </section>
 
-<section class="sec" id="works">
+
+
+<section class="sec sec--tight" id="main-entry">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="label">Main / 04</p>
+    <a class="more-entry rv" href="works.html">
+      <div class="more-entry__text">
+        <p class="label">Selected / 04</p>
         <h2>主要项目</h2>
-        <p class="sec-note">两个活动、两个产品——各自的问题、我的判断，和最后的结果。</p>
+        <p>生日咖啡厅 · 宠物殡葬网站 · 智能药盒 · 校招生</p>
       </div>
-    </div>
-    <div class="pcards">%(main)s</div>
+      <span class="more-entry__go">看全部 <i>→</i></span>
+    </a>
   </div>
 </section>
 
@@ -282,7 +284,7 @@ def case_page(key, no, title, en, claim, meta, body_sections, nums_items,
     body = """
 <section class="case">
   <div class="wrap">
-    <a class="case__back" href="index.html#works">← 全部作品</a>
+    <a class="case__back" href="works.html">← 全部作品</a>
     <header class="case__head">
       <p class="label">Case %(no)s</p>
       <h1>%(title)s<em>%(en)s</em></h1>
@@ -961,10 +963,26 @@ game_body = """
 </script>
 """
 
+works_body = """
+<section class="page-head">
+  <div class="wrap">
+    <p class="label">Selected / 04</p>
+    <h1>主要项目</h1>
+    <p>两个活动、两个产品——各自的问题、我的判断，和最后的结果。</p>
+  </div>
+</section>
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="pcards">%(main)s</div>
+  </div>
+</section>
+""" % dict(main=main_cards)
+
 # ---------------- 写文件 ----------------
 game_page = page("LeapFate · 胡瑾丹", "extras", game_body, "Unity 2D 小游戏 LeapFate")
 pages = {
     "index.html": page("胡瑾丹 · 作品集", "home", home_body, "胡瑾丹的作品集：四个项目与一些别的。"),
+    "works.html": page("主要项目 · 胡瑾丹", "works", works_body),
     "work-birthday.html": case_birthday,
     "work-medicine.html": case_medicine,
     "work-journey.html": case_journey,
