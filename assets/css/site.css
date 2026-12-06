@@ -5,18 +5,20 @@
 
 :root {
   --paper: #fcf4e7;
-  --paper-2: #f8f0e5;
-  --ink: #2d2322;
-  --ink-2: #4a3f3d;
-  --gray: #8c807e;
-  --hair: rgba(45, 35, 34, 0.26);
-  --rose: #c9aeaf;
-  --accent: #9e7b81;
-  --sage: #bdb3b1;
-  --sky: #bdb3b1;
-  --wine: #6e5358;
-  --butter: #f0e2c9;
-  --line: #2d2322;
+  --paper-2: #faf1e2;
+  --ink: #3a2a26;
+  --ink-2: #5b453f;
+  --gray: #a08a7e;
+  --hair: #e6d3c7;
+  --rose: #f3dedd;
+  --accent: #c4787f;
+  --pink: #d99aa0;
+  --sage: #d8c9c1;
+  --sky: #d8c9c1;
+  --wine: #8a5c55;
+  --butter: #f6e6bd;
+  --yellow: #e8c36a;
+  --line: #dcc0b2;
 
   --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
   --latin: "Cormorant Garamond", Georgia, serif;
@@ -27,7 +29,7 @@
   --pad: clamp(20px, 5vw, 72px);
   --maxw: 1200px;
   --nav-h: 68px;
-  --soft: 0 30px 60px -46px rgba(45, 35, 34, 0.55);
+  --soft: 0 30px 60px -46px rgba(58, 42, 38, 0.55);
 }
 
 *,
@@ -160,7 +162,7 @@ body::after {
   background-size: 26px 26px;
 }
 .dots--faint {
-  background-image: radial-gradient(rgba(158, 123, 129, 0.35) 1.6px, transparent 1.8px);
+  background-image: radial-gradient(rgba(192, 128, 138, 0.35) 1.6px, transparent 1.8px);
   background-size: 22px 22px;
 }
 
@@ -187,11 +189,11 @@ body::after {
   height: 26px;
   transform: translateX(-50%) rotate(-2.4deg);
   background-color: rgba(255, 253, 249, 0.72);
-  background-image: radial-gradient(rgba(158, 123, 129, 0.5) 1.5px, transparent 1.6px);
+  background-image: radial-gradient(rgba(192, 128, 138, 0.5) 1.5px, transparent 1.6px);
   background-size: 9px 9px;
   border-left: 1px dashed rgba(62, 55, 51, 0.12);
   border-right: 1px dashed rgba(62, 55, 51, 0.12);
-  box-shadow: 0 2px 6px rgba(45, 35, 34, 0.08);
+  box-shadow: 0 2px 6px rgba(58, 42, 38, 0.08);
   z-index: 2;
 }
 
@@ -299,7 +301,7 @@ body::after {
   width: 66vw;
   height: 66vw;
   pointer-events: none;
-  background: radial-gradient(circle at 60% 40%, rgba(201, 174, 175, 0.5), rgba(243, 227, 198, 0.22) 45%, transparent 70%);
+  background: radial-gradient(circle at 60% 40%, rgba(243, 222, 221, 0.5), rgba(243, 227, 198, 0.22) 45%, transparent 70%);
 }
 .hero__dots {
   position: absolute;
@@ -1427,7 +1429,7 @@ body::after {
   justify-items: center;
   gap: 16px;
   text-align: center;
-  background-image: radial-gradient(rgba(201, 174, 175, 0.22) 1.6px, transparent 1.8px);
+  background-image: radial-gradient(rgba(243, 222, 221, 0.22) 1.6px, transparent 1.8px);
   background-size: 22px 22px;
 }
 .stage__kicker {
@@ -1558,7 +1560,7 @@ body::after {
 }
 .pcard:hover .pcard__cover {
   transform: translateY(-5px);
-  box-shadow: 0 34px 64px -44px rgba(45, 35, 34, 0.65);
+  box-shadow: 0 34px 64px -44px rgba(58, 42, 38, 0.65);
 }
 .pcard__no,
 .pcard__year {
@@ -1585,7 +1587,7 @@ body::after {
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid var(--paper);
-  box-shadow: 0 10px 24px -14px rgba(45, 35, 34, 0.6);
+  box-shadow: 0 10px 24px -14px rgba(58, 42, 38, 0.6);
   opacity: 0.95;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1981,7 +1983,7 @@ body::after {
 }
 .more-entry:hover {
   border-color: var(--sky);
-  background: rgba(189, 179, 177, 0.08);
+  background: rgba(216, 201, 193, 0.08);
 }
 .more-entry__go {
   color: var(--sky);
@@ -2002,7 +2004,7 @@ body::after {
   padding: clamp(20px, 3vw, 32px);
   border: 1px solid var(--hair);
   border-radius: 4px;
-  background: rgba(189, 179, 177, 0.07);
+  background: rgba(216, 201, 193, 0.07);
 }
 .site-entry h3 {
   font-family: var(--serif);
@@ -2253,7 +2255,7 @@ main figure img { cursor: zoom-in; }
   margin: clamp(26px, 4vw, 40px) 0 0;
   padding: clamp(18px, 2.6vw, 28px) clamp(20px, 3vw, 32px);
   border-left: 2px solid var(--rose);
-  background: rgba(201, 174, 175, 0.12);
+  background: rgba(243, 222, 221, 0.12);
   border-radius: 0 4px 4px 0;
 }
 .ai-note__label {
@@ -2323,7 +2325,7 @@ main figure img { cursor: zoom-in; }
 .mini-side code {
   font-family: var(--mono);
   font-size: 11px;
-  background: rgba(201, 174, 175, 0.22);
+  background: rgba(243, 222, 221, 0.22);
   padding: 1px 6px;
   border-radius: 3px;
 }
@@ -2396,4 +2398,35 @@ main figure img { cursor: zoom-in; }
 }
 .pcard:hover .pcard__cover {
   border-color: var(--accent);
+}
+
+
+/* ============ 草莓 / 巧克力 小元素 ============ */
+.deco {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(58, 42, 38, 0.14));
+}
+.deco--berry {
+  width: clamp(34px, 3.4vw, 52px);
+  right: clamp(16px, 5vw, 64px);
+  top: 14%;
+  transform: rotate(-8deg);
+}
+.deco--choco {
+  width: clamp(38px, 3.8vw, 58px);
+  right: clamp(52px, 9vw, 130px);
+  top: 42%;
+  transform: rotate(9deg);
+}
+.deco--inline {
+  position: static;
+  width: 22px;
+  margin-right: 8px;
+  vertical-align: -4px;
+  display: inline-block;
+}
+@media (max-width: 700px) {
+  .deco--berry { width: 30px; right: 12px; top: 8%; }
+  .deco--choco { width: 32px; right: 8px; top: 34%; }
 }

@@ -209,6 +209,8 @@ home_body = """
 <section class="hero">
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__dots dots" aria-hidden="true"></div>
+  <img class="deco deco--berry" src="assets/img/deco/strawberry.svg" alt="" aria-hidden="true">
+  <img class="deco deco--choco" src="assets/img/deco/chocolate.svg" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="hero__top">
       <p class="label">Portfolio</p>
@@ -839,15 +841,20 @@ LIFE = [
 
 def life_item(name, src, ratio, paras, idx):
     ps = "".join("<p>%s</p>" % x for x in paras)
+    icons = {
+        "美食": '<img class="deco deco--inline" src="assets/img/deco/chocolate.svg" alt="">',
+        "追星": '<img class="deco deco--inline" src="assets/img/deco/strawberry.svg" alt="">',
+    }
+    icon = icons.get(name, "")
     return """<article class="life-item rv">
   <figure class="life-item__fig" style="--ratio:%s">
     <img src="%s" alt="%s" loading="lazy">
   </figure>
   <div class="life-item__text">
-    <h2>%s</h2>
+    <h2>%s%s</h2>
     %s
   </div>
-</article>""" % (ratio, src, name, name, ps)
+</article>""" % (ratio, src, name, icon, name, ps)
 
 life_items = "".join(life_item(*x, i) for i, x in enumerate(LIFE))
 
