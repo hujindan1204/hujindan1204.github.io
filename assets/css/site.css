@@ -4,12 +4,12 @@
    ========================================================= */
 
 :root {
-  --paper: #fcf4e7;
-  --paper-2: #faf1e2;
+  --paper: #fbf5f0;
+  --paper-2: #f7eee7;
   --ink: #3a2a26;
   --ink-2: #5b453f;
   --gray: #a08a7e;
-  --hair: #e6d3c7;
+  --hair: #e8d8d2;
   --rose: #f3dedd;
   --accent: #c4787f;
   --pink: #d99aa0;
@@ -18,7 +18,7 @@
   --wine: #8a5c55;
   --butter: #f6e6bd;
   --yellow: #e8c36a;
-  --line: #dcc0b2;
+  --line: #dcc3b8;
 
   --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
   --latin: "Cormorant Garamond", Georgia, serif;
