@@ -2708,11 +2708,13 @@ body::after {
   align-items: center;
   gap: 8px;
   height: 42px;
+  padding: 0 26px;
+  border: 1px solid var(--choco);
+  border-radius: 999px;
   font-size: 13px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   color: var(--choco);
-  border-bottom: 1px solid transparent;
-  transition: color 0.3s ease, border-color 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 .hero__link span {
   font-family: var(--latin);
@@ -2720,7 +2722,7 @@ body::after {
   transition: transform 0.35s ease;
 }
 .hero__link:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+  background: var(--rose);
+  transform: translateY(-2px);
 }
 .hero__link:hover span { transform: translateX(4px); }
