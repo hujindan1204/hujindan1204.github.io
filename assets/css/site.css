@@ -2534,3 +2534,79 @@ body::after {
 @media (max-width: 640px) {
   .shot-strip__row { grid-template-columns: 1fr; }
 }
+
+
+/* ============ 现场返图轮播 ============ */
+.gal-head h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(19px, 2.2vw, 26px);
+  margin-bottom: 8px;
+}
+.gal-head p { font-size: 12px; color: var(--gray); }
+
+.gal {
+  position: relative;
+  margin: clamp(16px, 2.4vw, 26px) 0 clamp(20px, 3vw, 30px);
+}
+.gal__track {
+  display: flex;
+  gap: clamp(10px, 1.4vw, 18px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.gal__track::-webkit-scrollbar { display: none; }
+.gal__track.is-drag { cursor: grabbing; scroll-behavior: auto; }
+.gal__item {
+  flex: 0 0 auto;
+  width: clamp(150px, 16vw, 210px);
+  scroll-snap-align: start;
+  margin: 0;
+}
+.gal__item img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: #fff;
+  display: block;
+}
+.gal__item figcaption {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--choco);
+  opacity: 0.75;
+}
+.gal__btn {
+  position: absolute;
+  top: calc(50% - 24px);
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--choco);
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px -12px rgba(58, 42, 38, 0.5);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.gal__btn:hover { transform: scale(1.06); }
+.gal__btn[disabled] { opacity: 0; pointer-events: none; }
+.gal__btn--prev { left: -10px; }
+.gal__btn--next { right: -10px; }
+@media (max-width: 640px) {
+  .gal__item { width: 46vw; }
+  .gal__btn { display: none; }
+}

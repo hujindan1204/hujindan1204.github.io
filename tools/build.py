@@ -344,12 +344,19 @@ b1 += ('<div class="wrap"><div class="shot-strip">'
        '<figcaption>应援帖 · 发布记录</figcaption></figure>'
        '</div></div></div>')
 
-b1 += mosaic([
-    ("assets/img/birthday/record-5.jpg", 4, "4/5", False, "现场记录 01"),
-    ("assets/img/birthday/record-3.jpg", 4, "4/5", False, "现场记录 02"),
-    ("assets/img/birthday/record-4.jpg", 4, "4/5", False, "现场记录 03"),
-    ("assets/img/birthday/record-2.jpg", 4, "4/5", False, "现场记录 04 · 主图"),
-])
+_gal = [("record-2.jpg", "主图"), ("record-3.jpg", "现场"), ("record-4.jpg", "现场"),
+        ("record-5.jpg", "现场")]
+_gal += [("fan-%02d.jpg" % i, "返图") for i in range(1, 10)]
+b1 += '<div class="wrap"><div class="gal-head rv"><h3>现场与返图</h3><p>拖动或点箭头看，点开可以放大。</p></div></div>'
+b1 += '<div class="wrap"><div class="gal" data-gal>'
+b1 += '<button class="gal__btn gal__btn--prev" aria-label="上一张">‹</button>'
+b1 += '<div class="gal__track">'
+for _f, _t in _gal:
+    b1 += ('<figure class="gal__item"><img src="assets/img/birthday/%s" alt="%s" loading="lazy">'
+           '<figcaption>%s</figcaption></figure>' % (_f, _t, _t))
+b1 += '</div>'
+b1 += '<button class="gal__btn gal__btn--next" aria-label="下一张">›</button>'
+b1 += '</div></div>'
 b1 += '<div class="wrap"><div class="longset-head rv"><h2>公告、物料表和流程，都在这几张长图里</h2>' \
       '<p>活动公告和物料表当时都做成长图发在超话里，方便转发和保存。现在直接放在页面上，可以在框里往下滚。</p>' \
       '<p>下面三张是公告的局部裁切——原图太长，整张放进页面会看不清。这一组里能看到应援物清单、领取规则、现场流程和注意事项。</p></div></div>'

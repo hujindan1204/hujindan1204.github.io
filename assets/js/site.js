@@ -271,4 +271,47 @@
     });
   }
 
+
+  /* ------------------------------------------------------- 现场返图轮播 */
+  var gals = $$("[data-gal]");
+  gals.forEach(function (gal) {
+    var track = $(".gal__track", gal);
+    var prev = $(".gal__btn--prev", gal);
+    var next = $(".gal__btn--next", gal);
+    if (!track) return;
+    function step() {
+      var item = track.querySelector(".gal__item");
+      return item ? item.getBoundingClientRect().width + 14 : 200;
+    }
+    function sync() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= max;
+    }
+    if (prev) prev.addEventListener("click", function () { track.scrollBy({ left: -step() * 2, behavior: "smooth" }); });
+    if (next) next.addEventListener("click", function () { track.scrollBy({ left: step() * 2, behavior: "smooth" }); });
+    track.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+
+    /* 桌面拖拽 */
+    var down = false, startX = 0, startLeft = 0, moved = 0;
+    track.addEventListener("mousedown", function (e) {
+      down = true; moved = 0;
+      startX = e.pageX; startLeft = track.scrollLeft;
+      track.classList.add("is-drag");
+    });
+    window.addEventListener("mouseup", function () { down = false; track.classList.remove("is-drag"); });
+    track.addEventListener("mousemove", function (e) {
+      if (!down) return;
+      e.preventDefault();
+      var dx = e.pageX - startX;
+      moved = Math.abs(dx);
+      track.scrollLeft = startLeft - dx;
+    });
+    track.addEventListener("click", function (e) {
+      if (moved > 6) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    sync();
+  });
+
 })();
