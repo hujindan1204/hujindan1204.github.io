@@ -196,7 +196,7 @@
   var hero = $(".hero");
   if (hero && !reduce) {
     var cv = document.createElement("canvas");
-    cv.className = "hero__dots";
+    cv.className = "hero__canvas";
     cv.setAttribute("aria-hidden", "true");
     hero.insertBefore(cv, hero.firstChild);
     var ctx = cv.getContext("2d");
