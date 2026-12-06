@@ -74,8 +74,8 @@ def page(title, active, body, desc=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%(title)s</title>
 <meta name="description" content="%(desc)s">
-<meta name="theme-color" content="#FBF5F0">
-<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%%3E%%3Crect width='32' height='32' fill='%%23FBF5F0'/%%3E%%3Ccircle cx='16' cy='16' r='4' fill='%%23D8B097'/%%3E%%3C/svg%%3E">
+<meta name="theme-color" content="#FAF7F5">
+<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%%3E%%3Crect width='32' height='32' fill='%%23FAF7F5'/%%3E%%3Ccircle cx='16' cy='16' r='4' fill='%%23D8B097'/%%3E%%3C/svg%%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=JetBrains+Mono:wght@300;400&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@200;300;400&family=Noto+Serif+SC:wght@200;300;400&display=swap" onload="this.rel='stylesheet';this.onload=null">
