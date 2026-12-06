@@ -750,9 +750,14 @@ case_research = case_page(
 about_body = """
 <section class="page-head">
   <div class="wrap about-top">
-    <div>
+    <div class="about-intro">
       <p class="label">About</p>
       <h1>关于我</h1>
+      <div class="prose">
+        <p>你好，我是一名数字媒体艺术在读的学生。</p>
+        <p>从大一开始做线下活动：两年的生日主题咖啡厅，从主题、物料到场地低消都自己盯；也在校招生部做过宣讲和展位答疑。后来做产品——宠物殡葬网站和智能药盒，一个偏体验，一个偏研究。</p>
+        <p>比起停在方案上，我更愿意把它做成能跑起来的版本。在团队里通常负责把需求拆成清单、盯进度、收尾；也习惯用数据回头看效果，而不是凭感觉下结论。</p>
+      </div>
       %(spark)s
     </div>
     <figure class="about-portrait">
@@ -763,12 +768,6 @@ about_body = """
 </section>
 <section class="sec sec--tight">
   <div class="wrap">
-    <div class="prose">
-      <p>你好，我是一名数字媒体艺术在读的学生。</p>
-      <p>从大一开始做线下活动：两年的生日主题咖啡厅，从主题、物料到场地低消都自己盯；也在校招生部做过宣讲和展位答疑。后来做产品——宠物殡葬网站和智能药盒，一个偏体验，一个偏研究。</p>
-      <p>比起停在方案上，我更愿意把它做成能跑起来的版本。在团队里通常负责把需求拆成清单、盯进度、收尾；也习惯用数据回头看效果，而不是凭感觉下结论。</p>
-    </div>
-
     <div class="rows">
       <li><span>学历</span><i></i><b>武汉纺织大学 · 数字媒体艺术（2024—2028）</b></li>
       <li><span>学业课程</span><i></i><b>用户体验、创新创业项目、视频剪辑与声音技术、视觉设计、网页设计与开发、计算机系统、摄影摄像技术、3D 建模与动画、叙事设计</b></li>

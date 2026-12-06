@@ -2726,3 +2726,15 @@ body::after {
   transform: translateY(-2px);
 }
 .hero__link:hover span { transform: translateX(4px); }
+
+
+/* 关于页：介绍紧贴标题，填满照片旁边的高度 */
+.about-intro .prose {
+  margin-top: clamp(18px, 2.6vw, 28px);
+  max-width: 30em;
+}
+.about-intro .prose p {
+  font-size: clamp(12.5px, 1.3vw, 14px);
+  line-height: 2;
+}
+.about-intro .prose p + p { margin-top: 0.9em; }
