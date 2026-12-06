@@ -269,12 +269,12 @@ def case_page(key, no, title, en, claim, meta, body_sections, nums_items,
   %(sections)s
   <div class="wrap">
     %(nums)s
-    <p class="limits">%(limits)s</p>
+    %(limitsblock)s
     %(nextblock)s
   </div>
 </section>
 """ % dict(no=no, title=title, en=en, claim=claim, meta=meta_html, sections=body_sections,
-           nums=nums(nums_items), limits=limits_text, prev=prev_link, next=next_link,
+           nums=nums(nums_items), limitsblock=('<p class="limits">' + limits_text + '</p>') if limits_text else '', prev=prev_link, next=next_link,
            nextblock=('<div class="next"><a href="%s"><small>PREV</small><strong>← 上一个</strong></a>'
                       '<a href="%s"><small>NEXT</small><strong>下一个 →</strong></a></div>' % (prev_link, next_link))
                      if show_next else '')
@@ -338,7 +338,7 @@ case_birthday = case_page(
      ("¥6,300+", "", "实际餐饮", "跨过低消线"),
      ("约 150", "人 / 年", "到场", "按餐饮数量与现场核对估算"),
      ("4", "人", "核心团队", "两年一致")],
-    "边界：第一届低消没有留存，只写第二年；“约 150 人”不是实名签到数据；大屏曝光约 10,000 是 4-5 块屏的联动估算，不写作浏览量。",
+    "",
     "work-campus.html", "work-journey.html")
 
 # 02 药盒
@@ -369,7 +369,7 @@ case_medicine = case_page(
      ("8-10", "人", "访谈", "记录由队友整理"),
      ("4", "人", "团队", "硬件与代码由队友主要完成"),
      ("A", "", "课程成绩", "唯一可核对的量化结果")],
-    "边界：旧简历里的 5 人、180+、20+、96%、99 元等数字未核实，不采用；硬件与小程序的成果不属于我个人；没有老人长期测试，不宣称“已验证有效”。",
+    "",
     "work-journey.html", "work-campus.html")
 
 # 03 宠物殡葬
@@ -477,7 +477,7 @@ case_journey = case_page(
      ("3", "条", "任务路径", "价格 / 预约 / 档案"),
      ("5", "步", "核心流程", "接运到建档"),
      ("2", "人", "团队", "网页与数据库由队友负责")],
-    "边界：不写“已上线”“已获奖”“已具备真实用户测试”；不把队友的网页、代码与数据库写成个人开发；移动端未做。",
+    "",
     "work-birthday.html", "work-medicine.html")
 
 # 04 校招生
@@ -515,7 +515,7 @@ case_campus = case_page(
      ("约 400-480", "人次", "年级宣传 ×2", "报告厅，按班级数量估算"),
      ("300+", "人次", "现场接待", "咨询台答疑，招生办台账"),
      ("260+", "条", "录入意向", "另有 180+ 高意向生源")],
-    "边界：校园参观人数未留档，只写“一个年级师生”；全年级 400-480 人为估算；2026 寒假项目只完成现场考察，不写成已完成活动。",
+    "",
     "work-medicine.html", "work-birthday.html")
 
 # ---------------- 其他项目（卡片 → 独立页） ----------------
@@ -569,7 +569,6 @@ small_ai = """
     </figure>
     <div class="prose" style="margin-top:32px">
       <p>先定节奏，再补镜头：把两分钟拆成五段，每段一句旁白，然后按句子生成画面，最后统一调色和配乐。</p>
-      <p><b>边界：</b>画面是 AI 生成的，不是实拍；分镜、剪辑、配乐选择和成片节奏是我做的。</p>
     </div>
   </div>
 </section>
@@ -680,7 +679,7 @@ case_research = case_page(
      ("5", "位", "深度访谈", "一线骑手"),
      ("3", "个", "实地走访", "外卖站点"),
      ("76.8", "%", "认为算法影响很大", "自填问卷口径")],
-    "边界：49 份有效样本只能说明这批受访者的情况，不代表全体外卖员；比例均为自填问卷结果；报告为课程作业，未发表。",
+    "",
     "work-campus.html", "extras.html", False)
 
 # ---------------- 关于 ----------------
