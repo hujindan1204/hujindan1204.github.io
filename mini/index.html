@@ -6,19 +6,19 @@
 <title>智能药盒 · 小程序原型</title>
 <style>
   :root{
-    --green:#2F6E5B; --green-2:#3E8A72; --mint:#E8F2EC; --line:#E4EAE6;
-    --ink:#1F2A26; --ink-2:#5B6A64; --gray:#93A19B; --paper:#F4F7F5; --white:#fff;
-    --warn:#C4623C;
+    --green:#014917; --green-2:#276E36; --mint:#D9EBD5; --line:#C9DDC4;
+    --ink:#014917; --ink-2:#276E36; --gray:#5C7A60; --paper:#E2EFDE; --white:#fff;
+    --warn:#A23B12;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%}
   body{
-    background:#DFE5E1;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:#CFDFC9;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
     color:var(--ink);display:flex;align-items:center;justify-content:center;
   }
   .phone{
     width:390px;height:844px;max-height:100vh;background:var(--paper);position:relative;
-    overflow:hidden;box-shadow:0 30px 80px rgba(20,40,32,.25);display:flex;flex-direction:column;
+    overflow:hidden;box-shadow:0 30px 80px rgba(1,73,23,.22);display:flex;flex-direction:column;
   }
   @media (max-width:430px){ .phone{width:100vw;height:100vh;box-shadow:none} }
 
@@ -55,13 +55,13 @@
   .stock .pill{
     font-size:11px;padding:4px 10px;border-radius:999px;background:var(--mint);color:var(--green);
   }
-  .bar{height:6px;border-radius:99px;background:#EDF1EF;margin-top:14px;overflow:hidden}
+  .bar{height:6px;border-radius:99px;background:#DCEAD7;margin-top:14px;overflow:hidden}
   .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--green-2),var(--green));
     border-radius:99px;transition:width .8s cubic-bezier(.22,1,.36,1)}
 
   /* 三项指标 */
   .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .metric{background:#F7FAF8;border-radius:14px;padding:14px 10px;text-align:center}
+  .metric{background:#EEF6EA;border-radius:14px;padding:14px 10px;text-align:center}
   .metric b{display:block;font-size:22px;font-weight:300;font-variant-numeric:tabular-nums}
   .metric span{display:block;font-size:11px;color:var(--gray);margin-top:4px;letter-spacing:.06em}
 
@@ -80,7 +80,7 @@
   .row:first-of-type{border-top:0;padding-top:2px}
   .row .label{font-size:14.5px}
   .row .label small{display:block;font-size:11.5px;color:var(--gray);margin-top:3px;font-weight:400}
-  .switch{width:50px;height:30px;border-radius:99px;background:#D9E1DD;position:relative;cursor:pointer;transition:.3s;flex:0 0 auto}
+  .switch{width:50px;height:30px;border-radius:99px;background:#BFD4B8;position:relative;cursor:pointer;transition:.3s;flex:0 0 auto}
   .switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;
     box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .3s cubic-bezier(.22,1,.36,1)}
   .switch.on{background:var(--green-2)}
@@ -110,7 +110,7 @@
   .dev:first-of-type{border-top:0}
   .dev .name{font-size:14.5px}
   .dev .name small{display:block;font-size:11.5px;color:var(--gray);margin-top:3px}
-  .dev .tag{font-size:11px;padding:4px 10px;border-radius:999px;background:#F1F4F2;color:var(--gray)}
+  .dev .tag{font-size:11px;padding:4px 10px;border-radius:999px;background:#E8F2E4;color:var(--gray)}
   .dev .tag.on{background:var(--mint);color:var(--green)}
   .dev button{font-size:12.5px;padding:7px 14px;border-radius:999px;border:1px solid var(--green-2);
     background:#fff;color:var(--green);cursor:pointer}
