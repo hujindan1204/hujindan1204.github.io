@@ -380,3 +380,36 @@ table.data td .btn{padding:6px 12px;font-size:11px}
 .quote .who{display:flex;align-items:center;gap:12px;margin-top:18px}
 .quote .who img{width:42px;height:42px;border-radius:50%;object-fit:cover}
 .quote .who span{font-size:11.5px;letter-spacing:.1em;color:var(--muted)}
+
+/* ------------------------------------------------------------------ 移动端修正
+   预约页在 .split 上写了内联 grid-template-columns，媒体查询压不住，
+   这里用 !important 在窄屏强制单列。 */
+@media (max-width: 900px) {
+  .wrap.split {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+  .form-card { padding: 22px 18px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .form-card { padding: 18px 14px; }
+}
+/* ------------------------------------------------------------------ nav-fix
+   手机上导航打不开的根本原因：.site-head 上的 backdrop-filter 会让它
+   成为 position:fixed 子元素的包含块，于是全屏菜单被压成一条 68px 的条。
+   窄屏去掉 backdrop-filter，菜单恢复成覆盖整屏。 */
+@media (max-width: 880px) {
+  .site-head {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(252, 250, 245, 0.97);
+  }
+  .site-nav {
+    height: 100vh;
+    height: 100dvh;
+  }
+  .site-nav.open {
+    z-index: 899;
+  }
+}
