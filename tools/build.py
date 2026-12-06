@@ -368,10 +368,10 @@ b2 += ('<div class="wrap"><div class="mini-head rv"><p class="label">Prototype</
        '手指点一下「连接蓝牙」→「查找设备」→「连接」，整条流程能走通。</p></div>'
        '<div class="mini-embed rv"><div class="mini-phone"><iframe src="mini/index.html" title="智能药盒小程序原型" loading="lazy"></iframe></div>'
        '<div class="mini-side"><p class="mini-side__lead">为什么是网页版</p>'
-       '<p>真实版本是微信小程序（<code>.wxml / .wxss</code> 工程，用微信开发者工具打开）。'
-       '微信小程序不能直接嵌进网页，所以这里放了同款界面、同款配色的网页版，HR 在浏览器里就能操作。</p>'
+       '<p>界面本身来自课程的交互展板（设计稿）。微信小程序不能直接嵌进网页，所以这里放的是同款界面、同款配色的网页版，任何浏览器都能点。'
+       '</p>'
        '<a class="site-entry__btn" href="mini/index.html" target="_blank" rel="noopener">全屏打开 <span>↗</span></a>'
-       '<p class="mini-side__note">小程序工程在 <code>桌面\\智能药盒小程序</code>，可用开发者工具直接运行。</p></div></div></div>')
+       '<p class="mini-side__note">另外按这套界面搭了一份 <code>.wxml / .wxss</code> 工程（<code>桌面\\智能药盒小程序</code>），''用微信开发者工具可以直接运行 —— 展板是课程期间的设计稿，这份工程是后来照稿复刻的可运行版本。</p></div></div></div>')
 
 b2 += ('<div class="wrap"><div class="ai-note rv"><p class="ai-note__label">AI / 参与环节</p>'
        '<p><b>设计参考用了 AI</b>：展板版式、视觉方向的初稿由 AI 生成，再按课程展板的要求重排；'
