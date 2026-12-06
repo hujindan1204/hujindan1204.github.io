@@ -223,7 +223,7 @@
     }
     window.addEventListener("scroll", inView, { passive: true });
     function draw() {
-      if (!visible || document.hidden) { raf = requestAnimationFrame(draw); return; }
+      if (!visible || document.hidden) { if (running) raf = requestAnimationFrame(draw); return; }
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < dots.length; i++) {
         var d = dots[i], dx = d.x - mx, dy = d.y - my;
@@ -243,13 +243,28 @@
       }
       raf = requestAnimationFrame(draw);
     }
+    var idleTimer = 0, running = false;
+    function start() {
+      if (running) return;
+      running = true;
+      raf = requestAnimationFrame(draw);
+    }
+    function stop() {
+      running = false;
+      cancelAnimationFrame(raf);
+    }
     hero.addEventListener("mousemove", function (e) {
       var r = hero.getBoundingClientRect();
       mx = e.clientX - r.left; my = e.clientY - r.top;
+      start();
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(stop, 1200);   /* 鼠标停 1.2 秒就不再重绘 */
     });
+    hero.addEventListener("mouseenter", start);
     hero.addEventListener("mouseleave", function () { mx = -9999; my = -9999; });
     layout();
-    draw();
+    draw();          /* 先画一帧静态底纹 */
+    stop();
     var rt;
     window.addEventListener("resize", function () {
       clearTimeout(rt); rt = setTimeout(layout, 200);

@@ -78,7 +78,8 @@ def page(title, active, body, desc=""):
 <link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%%3E%%3Crect width='32' height='32' fill='%%23FBF7F2'/%%3E%%3Ccircle cx='16' cy='16' r='4' fill='%%23C9828C'/%%3E%%3C/svg%%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=JetBrains+Mono:wght@300;400&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@200;300;400&family=Noto+Serif+SC:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=JetBrains+Mono:wght@300;400&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@200;300;400&family=Noto+Serif+SC:wght@200;300;400&display=swap" onload="this.rel='stylesheet';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=JetBrains+Mono:wght@300;400&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@200;300;400&family=Noto+Serif+SC:wght@200;300;400&display=swap"></noscript>
 <link rel="stylesheet" href="assets/css/site.css?v=%(cssv)s">
 </head>
 <body>
@@ -150,34 +151,34 @@ def bleed(src, cap, contain=False):
 MAIN = [
     ("01", "生日主题咖啡厅", "BIRTHDAY CAFE", "2025—26",
      "把生日做成一个有理由的现场，而不是一套可以复用的模板。",
-     ["活动策划", "物料", "低消"], "work-birthday.html", "assets/img/birthday/record-2.jpg"),
+     ["活动策划", "物料", "低消"], "work-birthday.html", "assets/img/birthday/record-2-chip.jpg"),
     ("02", "宠物殡葬用户体验网站", "LAST JOURNEY", "2 人",
      "把“降低告别中的不确定”翻译成命名、语气、页面和状态。",
-     ["品牌", "体验", "信息架构"], "work-journey.html", "assets/img/journey/shop.jpg"),
+     ["品牌", "体验", "信息架构"], "work-journey.html", "assets/img/journey/shop-chip.jpg"),
     ("03", "智能药盒", "SMART PILLBOX", "课程",
      "先验证漏服的真实后果，再决定产品为谁做、做成什么样。",
-     ["用户研究", "原型", "范围取舍"], "work-medicine.html", "assets/img/medicine/box.jpg"),
+     ["用户研究", "原型", "范围取舍"], "work-medicine.html", "assets/img/medicine/box-chip.jpg"),
     ("04", "校招生活动", "CAMPUS", "2025—26",
      "从入班宣讲改到展位一对一，再改到带学生看展。",
-     ["校园营销", "现场", "沟通"], "work-campus.html", "assets/img/campus/class.jpg"),
+     ["校园营销", "现场", "沟通"], "work-campus.html", "assets/img/campus/class-chip.jpg"),
 ]
 
 MORE = [
     ("01", "社会调研", "RESEARCH", "2025.07—09",
      "68 份问卷、5 位骑手访谈、3 个站点走访，最后写成一份可汇报的报告。",
-     "work-research.html", "assets/img/research/field-1.jpg"),
+     "work-research.html", "assets/img/research/field-1-sm.jpg"),
     ("02", "AI 宣传短片", "AI FILM", "2 分钟",
      "镜头和调性自己定，画面用 AI 生成，剪完配乐。",
-     "small-ai.html", "assets/img/ai-film-poster.jpg"),
+     "small-ai.html", "assets/img/ai-film-poster-sm.jpg"),
     ("03", "2D 游戏", "LEAPFATE", "Unity · 横版解谜",
      "课程项目，从关卡节奏到美术方向都参与了。",
-     "play-2d.html", "assets/img/game-poster.jpg"),
+     "play-2d.html", "assets/img/game-poster-sm.jpg"),
     ("04", "黄清直贡", "BOARD GAME", "清代朝贡",
      "三方阵营、身份反转、护送贡品入京；规则、卡面与版图从零做。",
-     "small-board.html", "assets/img/board/board-1.jpg"),
+     "small-board.html", "assets/img/board/board-1-sm.jpg"),
     ("05", "粉丝网站", "FAN SITE", "ENHYPEN",
      "为喜欢的团做的应援网站：6 栏导航，从线框到高保真。",
-     "small-fan.html", "assets/img/fan/fan-p1.jpg"),
+     "small-fan.html", "assets/img/fan/fan-p1-sm.jpg"),
 ]
 
 def pcard(no, title, en, year, claim, tags, href, chip="", small=False):
@@ -566,11 +567,11 @@ case_campus = case_page(
 
 # ---------------- 其他项目（卡片 → 独立页） ----------------
 MORE_PAGES = [
-    ("01", "社会调研", "RESEARCH", "外卖员生存现状与权益保障", "work-research.html", "assets/img/research/field-1.jpg"),
-    ("02", "AI 宣传短片", "AI FILM", "两分钟 · 生成 + 剪辑", "small-ai.html", "assets/img/ai-film-poster.jpg"),
-    ("03", "2D 游戏", "LEAPFATE", "Unity · 横版解谜", "play-2d.html", "assets/img/game-poster.jpg"),
-    ("04", "黄清直贡", "BOARD GAME", "清代朝贡 · 规则与卡面", "small-board.html", "assets/img/board/board-1.jpg"),
-    ("05", "粉丝网站", "FAN SITE", "ENHYPEN · 应援网站", "small-fan.html", "assets/img/fan/fan-p1.jpg"),
+    ("01", "社会调研", "RESEARCH", "外卖员生存现状与权益保障", "work-research.html", "assets/img/research/field-1-sm.jpg"),
+    ("02", "AI 宣传短片", "AI FILM", "两分钟 · 生成 + 剪辑", "small-ai.html", "assets/img/ai-film-poster-sm.jpg"),
+    ("03", "2D 游戏", "LEAPFATE", "Unity · 横版解谜", "play-2d.html", "assets/img/game-poster-sm.jpg"),
+    ("04", "黄清直贡", "BOARD GAME", "清代朝贡 · 规则与卡面", "small-board.html", "assets/img/board/board-1-sm.jpg"),
+    ("05", "粉丝网站", "FAN SITE", "ENHYPEN · 应援网站", "small-fan.html", "assets/img/fan/fan-p1-sm.jpg"),
 ]
 more_cards = "".join(
     """<a class="pcard pcard--sm rv" href="%(href)s">
