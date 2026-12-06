@@ -544,7 +544,6 @@ extras_body = """
   <div class="wrap">
     <p class="label">More</p>
     <h1>其他小项目</h1>
-    <p>五件不占主线的事，每一件都点得进去。</p>
   </div>
 </section>
 <section class="sec sec--tight">
