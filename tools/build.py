@@ -1,0 +1,930 @@
+# -*- coding: utf-8 -*-
+"""生成 v3 多页面站点"""
+import io, os
+
+OUT = r"C:\Users\huuli\Desktop\胡瑾丹_作品集_v3"
+SITE = "胡瑾丹"
+
+NAV = [
+    ("index.html", "首页", "home"),
+    ("index.html#works", "主要项目", "works"),
+    ("extras.html", "其他", "extras"),
+    ("about.html", "关于", "about"),
+    ("life.html", "生活", "life"),
+    ("contact.html", "联系", "contact"),
+]
+
+# ---------------- 贴纸 ----------------
+SPARKLE = ('<svg class="sticker sticker--spin" style="width:%dpx;height:%dpx;%s" viewBox="0 0 24 24" '
+           'aria-hidden="true"><path d="M12 0c.9 6.2 2.9 9.1 12 12-9.1 2.9-11.1 5.8-12 12-.9-6.2-2.9-9.1-12-12C9.1 9.1 11.1 6.2 12 0z" '
+           'fill="currentColor" opacity=".9"/></svg>')
+
+def sparkle(size, color, pos):
+    return SPARKLE % (size, size, "color:%s;%s" % (color, pos))
+
+def flower(size, color, pos):
+    petals = "".join(
+        '<circle cx="%.1f" cy="%.1f" r="5" fill="%s"/>' % (12 + 7 * __import__("math").sin(i * 1.2566),
+                                                           12 - 7 * __import__("math").cos(i * 1.2566), color)
+        for i in range(5))
+    return ('<svg class="sticker" style="width:%dpx;height:%dpx;%s" viewBox="0 0 24 24" aria-hidden="true">'
+            '%s<circle cx="12" cy="12" r="3.4" fill="#FBF7F2"/></svg>' % (size, size, pos, petals))
+
+def smiley(size, pos):
+    return ('<svg class="sticker" style="width:%dpx;height:%dpx;%s" viewBox="0 0 32 32" aria-hidden="true">'
+            '<circle cx="16" cy="16" r="14" fill="none" stroke="#C9828C" stroke-width="1.4"/>'
+            '<circle cx="11" cy="13" r="1.6" fill="#C9828C"/><circle cx="21" cy="13" r="1.6" fill="#C9828C"/>'
+            '<path d="M10 20c2 2.6 4 3.6 6 3.6 2 0 4-1 6-3.6" fill="none" stroke="#C9828C" stroke-width="1.4" stroke-linecap="round"/>'
+            '</svg>' % (size, size, pos))
+
+def arrow(size, pos):
+    return ('<svg class="sticker" style="width:%dpx;height:%dpx;%s" viewBox="0 0 90 60" aria-hidden="true">'
+            '<path d="M6 46C28 44 48 34 66 16" fill="none" stroke="#C9828C" stroke-width="1.4" stroke-linecap="round"/>'
+            '<path d="M52 17l15-3 2 15" fill="none" stroke="#C9828C" stroke-width="1.4" stroke-linecap="round"/></svg>'
+            % (size, size * 60 // 90, pos))
+
+def dotcluster(size, pos):
+    dots = "".join('<circle cx="%d" cy="%d" r="2.6" fill="#E9C6C2"/>' % (6 + 12 * (i % 3), 6 + 12 * (i // 3)) for i in range(9))
+    return ('<svg class="sticker" style="width:%dpx;height:%dpx;%s" viewBox="0 0 36 36" aria-hidden="true">%s</svg>'
+            % (size, size, pos, dots))
+
+# ---------------- 页面壳 ----------------
+def page(title, active, body, desc=""):
+    links = "".join(
+        '<a href="%s" class="%s">%s</a>' % (href, "is-on" if key == active else "", label)
+        for href, label, key in NAV)
+    return """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(title)s</title>
+<meta name="description" content="%(desc)s">
+<meta name="theme-color" content="#FBF7F2">
+<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%%3E%%3Crect width='32' height='32' fill='%%23FBF7F2'/%%3E%%3Ccircle cx='16' cy='16' r='4' fill='%%23C9828C'/%%3E%%3C/svg%%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=JetBrains+Mono:wght@300;400&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@200;300;400&family=Noto+Serif+SC:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="index.html"><i aria-hidden="true"></i>%(name)s<span>PORTFOLIO</span></a>
+  <button class="nav__toggle" id="navToggle" aria-expanded="false">菜单</button>
+  <nav class="nav__links" aria-label="主导航">%(links)s</nav>
+</header>
+
+<main>
+%(body)s
+</main>
+
+<footer class="foot">
+  <div class="foot__dots dots" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="foot__end">
+      <span class="foot__sign">Jindan</span>
+      <span>武汉纺织大学 · 数字媒体艺术</span>
+      <a href="contact.html">微信 / 邮箱 / 电话 →</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
+""" % dict(title=title, desc=desc or "胡瑾丹的作品集", name=SITE, links=links, body=body)
+
+# ---------------- 组件 ----------------
+def fig(src, ratio="4/5", contain=False, cap="", cls=""):
+    return ('<figure class="duo__fig %s %s rv" style="--ratio:%s">'
+            '<div class="ph"><img src="%s" alt="%s" loading="lazy"></div>'
+            '%s</figure>') % (cls, "is-contain" if contain else "", ratio, src, cap,
+                              ("<figcaption>%s</figcaption>" % cap) if cap else "")
+
+def duo(title_html, paras, fightml, flip=False):
+    ps = "".join("<p>%s</p>" % p for p in paras)
+    return ('<div class="duo %s"><div class="duo__text rv"><h2>%s</h2>%s</div>%s</div>'
+            % ("duo--flip" if flip else "", title_html, ps, fightml))
+
+def mosaic(items):
+    cells = []
+    for src, span, ratio, contain, cap in items:
+        cells.append('<figure class="%s rv" style="--span:%d;--ratio:%s">'
+                     '<div class="ph"><img src="%s" alt="%s" loading="lazy"></div>'
+                     '<figcaption>%s</figcaption></figure>'
+                     % ("is-contain" if contain else "", span, ratio, src, cap, cap))
+    return '<div class="mosaic">%s</div>' % "".join(cells)
+
+def nums(items):
+    cells = []
+    for v, unit, k, c in items:
+        u = ('<small>%s</small>' % unit) if unit else ""
+        cells.append('<div class="rv"><b><span class="num" data-target="%s">%s</span>%s</b>'
+                     '<span>%s</span><em>%s</em></div>' % (v, v, u, k, c))
+    return '<div class="nums">%s</div>' % "".join(cells)
+
+def rows(items):
+    return '<ul class="rows">%s</ul>' % "".join(
+        "<li><span>%s</span><i></i><b>%s</b></li>" % (k, v) for k, v in items)
+
+def bleed(src, cap, contain=False):
+    return ('<figure class="bleed%s"><div class="bleed__img mask"><img src="%s" alt="%s"></div>'
+            '<figcaption>%s</figcaption></figure>') % (" bleed--contain" if contain else "", src, cap, cap)
+
+# ---------------- 首页 ----------------
+MAIN = [
+    ("01", "生日主题咖啡厅", "BIRTHDAY CAFE", "2025—26",
+     "把生日做成一个有理由的现场，而不是一套可以复用的模板。",
+     ["活动策划", "物料", "低消"], "work-birthday.html", "assets/img/birthday/record-2.jpg"),
+    ("02", "宠物殡葬用户体验网站", "LAST JOURNEY", "2 人",
+     "把“降低告别中的不确定”翻译成命名、语气、页面和状态。",
+     ["品牌", "体验", "信息架构"], "work-journey.html", "assets/img/journey/shop.jpg"),
+    ("03", "智能药盒", "SMART PILLBOX", "课程",
+     "先验证漏服的真实后果，再决定产品为谁做、做成什么样。",
+     ["用户研究", "原型", "范围取舍"], "work-medicine.html", "assets/img/medicine/box.jpg"),
+    ("04", "校招生活动", "CAMPUS", "2025—26",
+     "从入班宣讲改到展位一对一，再改到带学生看展。",
+     ["校园营销", "现场", "沟通"], "work-campus.html", "assets/img/campus/class.jpg"),
+]
+
+MORE = [
+    ("01", "社会调研", "RESEARCH", "2025.07—09",
+     "68 份问卷、5 位骑手访谈、3 个站点走访，最后写成一份可汇报的报告。",
+     "work-research.html", "assets/img/research/field-1.jpg"),
+    ("02", "AI 宣传短片", "AI FILM", "2 分钟",
+     "镜头和调性自己定，画面用 AI 生成，剪完配乐。",
+     "small-ai.html", "assets/img/ai-film-poster.jpg"),
+    ("03", "2D 游戏", "LEAPFATE", "Unity · 横版解谜",
+     "课程项目，从关卡节奏到美术方向都参与了。",
+     "play-2d.html", "assets/img/game-poster.jpg"),
+    ("04", "黄清直贡", "BOARD GAME", "清代朝贡",
+     "三方阵营、身份反转、护送贡品入京；规则、卡面与版图从零做。",
+     "small-board.html", "assets/img/board/board-1.jpg"),
+    ("05", "粉丝网站", "FAN SITE", "ENHYPEN",
+     "为喜欢的团做的应援网站：6 栏导航，从线框到高保真。",
+     "small-fan.html", "assets/img/fan/fan-p1.jpg"),
+]
+
+def pcard(no, title, en, year, claim, tags, href, chip="", small=False):
+    chips = "".join('<span class="chip">%s</span>' % t for t in tags) if tags else ""
+    chip_html = ('<img class="pcard__chip" src="%s" alt="">' % chip) if chip else ""
+    media = ('<div class="pcard__media"><img src="%s" alt="%s" loading="lazy"></div>' % (chip, title)) if (small and chip) else ""
+    return """<a class="pcard %(small)s" href="%(href)s">
+  %(media)s
+  <div class="pcard__cover">
+    <span class="pcard__no">%(no)s</span>
+    <span class="pcard__year">%(year)s</span>
+    %(chip)s
+    <span class="pcard__dots dots" aria-hidden="true"></span>
+    <span class="pcard__ttl">%(title)s</span>
+    <span class="pcard__en">%(en)s</span>
+  </div>
+  <p class="pcard__claim">%(claim)s</p>
+  %(chips)s
+</a>""" % dict(no=no, title=title, en=en, year=year, claim=claim,
+               chips=('<div class="pcard__tags">%s</div>' % chips) if chips else "",
+               href=href, chip=chip_html, media=media, small="pcard--sm" if small else "")
+
+main_cards = "".join(pcard(*x) for x in MAIN)
+more_cards = "".join(pcard(no, title, en, year, claim, [], href, img, True)
+                     for no, title, en, year, claim, href, img in MORE)
+
+home_body = """
+<section class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__dots dots" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero__top">
+      <p class="label">Portfolio</p>
+      <p class="hero__mark">主要项目 04 · 其他 04</p>
+    </div>
+  </div>
+  <div class="wrap hero__main">
+    <div class="hero__cols">
+      <div class="hero__text">
+        <h1>胡瑾丹<em>Jindan Hu</em></h1>
+        <p class="hero__sub">武汉纺织大学 · 数字媒体艺术。</p>
+        <div class="hero__contact">
+          <span>微信</span><b>huurita_04</b>
+          <span>电话</span><b>183 2704 1204</b>
+          <span>邮箱</span><b>850515511@qq.com</b>
+        </div>
+      </div>
+      <figure class="hero__portrait">
+        <span class="tape"></span>
+        <img src="assets/img/portrait-home.jpg" alt="胡瑾丹">
+      </figure>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero__foot">
+      <span class="hero__scroll"><i aria-hidden="true"></i>往下看</span>
+      <span>WUHAN · CHINA</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="works">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label">Main / 04</p>
+        <h2>主要项目</h2>
+      </div>
+    </div>
+    <div class="pcards">%(main)s</div>
+  </div>
+</section>
+
+<section class="sec sec--tight" id="more">
+  <div class="wrap">
+    <a class="more-entry rv" href="extras.html">
+      <div class="more-entry__text">
+        <p class="label">More / 05</p>
+        <h2>其他小项目</h2>
+        <p>社会调研 · AI 短片 · 2D 游戏 · 黄清直贡 · 粉丝网站</p>
+      </div>
+      <span class="more-entry__go">看全部 <i>→</i></span>
+    </a>
+  </div>
+</section>
+""" % dict(main=main_cards, more=more_cards)
+
+# ---------------- 案例页 ----------------
+def case_page(key, no, title, en, claim, meta, body_sections, nums_items,
+              limits_text, prev_link, next_link, show_next=True):
+    meta_html = "".join("<span>%s <b>%s</b></span>" % (k, v) for k, v in meta)
+    body = """
+<section class="case">
+  <div class="wrap">
+    <a class="case__back" href="index.html#works">← 全部作品</a>
+    <header class="case__head">
+      <p class="label">Case %(no)s</p>
+      <h1>%(title)s<em>%(en)s</em></h1>
+      <p class="case__claim">%(claim)s</p>
+      <div class="case__meta">%(meta)s</div>
+    </header>
+  </div>
+  %(sections)s
+  <div class="wrap">
+    %(nums)s
+    <p class="limits">%(limits)s</p>
+    %(nextblock)s
+  </div>
+</section>
+""" % dict(no=no, title=title, en=en, claim=claim, meta=meta_html, sections=body_sections,
+           nums=nums(nums_items), limits=limits_text, prev=prev_link, next=next_link,
+           nextblock=('<div class="next"><a href="%s"><small>PREV</small><strong>← 上一个</strong></a>'
+                      '<a href="%s"><small>NEXT</small><strong>下一个 →</strong></a></div>' % (prev_link, next_link))
+                     if show_next else '')
+    return page("%s · 胡瑾丹" % title, "", body, claim)
+
+# 01 生日
+b1 = bleed("assets/img/birthday/onsite.jpg", "现场 · 2026 年 2 月 9 日")
+b1 += '<div class="wrap"><div class="lead-block rv"><p>主题必须同时解释人物、时间和地点。先确认方向，再进入物料。</p></div></div>'
+b1 += '<div class="wrap">'
+b1 += duo("2025 是蓝色，2026 是绿色", [
+    "2025 年「在 22 岁到来时 · 冬日漫步」——冬季生日加上散步的爱好，落到蓝色、雪景和陪伴感。",
+    "2026 年「二十三隅」——23 岁，场地换到森林公园与湖泊，落到绿色、森系和空间感。",
+    "同一个人、同一天，两年没有复用上一届的模板。先想清楚“为什么是这个主题”，再让美工做延展。"
+], fig("assets/img/birthday/entrance.jpg", "4/3", False, "现场 · 入口区域"))
+b1 += duo("30+ 物料，按四层分工", [
+    "手幅、贴纸、小卡负责领取；集章折页、票根、留言区让人停下来；入口立牌、易拉宝、横幅统一现场；钥匙扣、方巾这类可带走的小物负责传播。",
+    "预算有限时，我把钱压在高感知的纸制品上，删掉成本高、领取面又窄的单品。核心视觉由同一位美工统一，剩下的人做延展——5 个人能一致，是因为先有清单和验收口径。"
+], fig("assets/img/birthday/record-1.jpg", "4/5", False, "现场 · 2025"), True)
+b1 += duo("主题是从一条 TMI 推出来的", [
+    "2025 年的主题叫「在 22 岁到来时 · 冬日漫步」。灵感来自他喜欢散步、会在社交平台分享散步片段——所以整个空间按“和粉丝一起走一段路”来设计：蓝色基调、冬天、慢。",
+    "具体落到四个动作上：活动前一周给参与过数调的粉丝发一张“散步邀请”；把不同时期的形象做成立牌，旁边写想对那个阶段他说的话；做过留言板集生日祝福；店里放轻音乐和他的演唱会 cover。",
+    "2026 年换成「二十三隅」，场地从咖啡店换到森林公园与湖泊，主题跟着地点重做了一次。"
+], fig("assets/img/birthday/record-6.jpg", "4/5", False, "现场 · 立牌与留言"))
+b1 += duo("现场是一条时间线，不是一堆环节", [
+    "13:30 领取物料 → 14:09 切蛋糕 → 14:30-15:30 领应援物、拍照打卡、物料互换 → 15:30-17:00 游戏 → 17:00-17:30 写生日祝福 → 17:30-18:00 兑换奖品、合影。",
+    "三个游戏都做了规则：混音猜歌（三首旋律混合、再倒放）、看剪影猜早期小卡、还有一份「祯元猫个性水平质量检测」试卷——有单选、多选、填空、连线、简答，满分 120。",
+    "游戏分组、赢的人拿抽奖资格，奖品是小卡、自制 CD、物料小礼包。"
+], fig("assets/img/birthday/record-7.jpg", "4/5", False, "现场 · 游戏与奖品"), True)
+b1 += duo("应援物不是人人一份", [
+    "领应援物设了三档门槛：必要条件是关注超话、大吧，并且店内消费一人一票；初阶要求超话等级≥6、消费≥129；中阶要求 4 选 3，高阶 5 选 4。",
+    "这套规则不是为了筛人，是为了把有限的物料分给真正在持续参与的人，也让“来现场”变成一件有台阶的事。"
+], fig("assets/img/birthday/record-8.jpg", "4/5", False, "现场 · 应援物"))
+b1 += mosaic([
+    ("assets/img/birthday/record-2.jpg", 4, "4/5", False, "现场记录 01"),
+    ("assets/img/birthday/record-3.jpg", 4, "4/5", False, "现场记录 02"),
+    ("assets/img/birthday/record-4.jpg", 4, "4/5", False, "现场记录 03"),
+    ("assets/img/birthday/record-5.jpg", 4, "4/5", False, "现场记录 04"),
+])
+b1 += '<div class="wrap"><div class="longset-head rv"><h2>公告、物料表和流程，都在这几张长图里</h2>' \
+      '<p>活动公告和物料表当时都做成长图发在超话里，方便转发和保存。现在直接放在页面上，可以在框里往下滚。</p>' \
+      '<p>下面三张是公告的局部裁切——原图太长，整张放进页面会看不清。这一组里能看到应援物清单、领取规则、现场流程和注意事项。</p></div></div>'
+b1 += '<div class="wrap"><div class="longset">'
+LONGS = [("ann-a.jpg", "图一"),
+         ("ann-b.jpg", "图二"),
+         ("ann-c.jpg", "图三"),
+         ("ann-d.jpg", "图四")]
+for _f, _cap in LONGS:
+    b1 += ('<figure class="longfig rv"><div class="longfig__box">'
+           '<img src="assets/img/birthday/%s" alt="%s" loading="lazy">'
+           '</div><figcaption>%s · 可上下滚动</figcaption></figure>' % (_f, _cap, _cap))
+b1 += '</div></div>'
+b1 += "</div>"
+case_birthday = case_page(
+    "birthday", "01", "生日主题咖啡厅", "BIRTHDAY CAFE",
+    "把生日做成一个有理由的现场，而不是一套可以复用的模板。",
+    [("我的角色", "总主办负责人：主题与视觉方向、物料清单、预算与低消、供应商对接"),
+     ("团队", "4 人核心团队 · 5 位协作美工 · 20+ 供应商"),
+     ("时间", "2025、2026，均为 2 月 9 日")],
+    b1,
+    [("¥6,000", "", "场地低消", "第二年，与店主逐项确认"),
+     ("¥6,300+", "", "实际餐饮", "跨过低消线"),
+     ("约 150", "人 / 年", "到场", "按餐饮数量与现场核对估算"),
+     ("4", "人", "核心团队", "两年一致")],
+    "边界：第一届低消没有留存，只写第二年；“约 150 人”不是实名签到数据；大屏曝光约 10,000 是 4-5 块屏的联动估算，不写作浏览量。",
+    "work-campus.html", "work-journey.html")
+
+# 02 药盒
+b2 = '<div class="wrap"><div class="lead-block rv"><p>提醒不只是功能问题，也是老人、子女和设备之间的协同问题。</p></div></div>'
+b2 += '<div class="wrap">'
+b2 += duo("先验证，再决定做什么", [
+    "在睡眠夜灯、智能猫箱和智能药盒之间选了药盒：它是真实的家庭经历，也是普通需求，不需要“教育用户”。",
+    "约 120 份问卷、8-10 人访谈，覆盖身边老人、社区老人和社区工作人员。最后只换来一句判断：独居、慢病、需要家属提醒的老人是主用户，而子女才是设备的安装者、设置者和监护者。"
+], fig("assets/img/medicine/board.jpg", "5/4", True, "课程交付 · 展板"))
+b2 += duo("三处收敛，收成一个闭环", [
+    "便携随身改成桌面居家——迷你硬件更贵更难做，而老人居家时间更长、药量更多。",
+    "老人独立操作改成定时提醒加子女辅助——没有智能手机或数字能力低时，独立操作不成立。",
+    "全功能改成可演示的最小闭环：设定时间 → 到点提醒 → 未取消或未取药 → 漏服约 1 小时通知家属 → 开盖即视为服药。"
+], fig("assets/img/medicine/box.jpg", "3/4", True, "实体原型 · 正面"), True)
+b2 += duo("能讲清楚的，和不能说的", [
+    "我参与决定目标用户、核心功能、尺寸与成本范围、交互方式和展示方式；硬件、代码和小程序主要由队友完成，我不把它们写成个人成果。",
+    "局限也很明确：没有真实老人长时间测试，便携化、硬件可靠性和复杂用药计划都还需要迭代。"
+], fig("assets/img/medicine/box-open.jpg", "3/4", True, "实体原型 · 打开"))
+b2 += "</div>"
+case_medicine = case_page(
+    "medicine", "03", "智能药盒", "SMART PILLBOX",
+    "先证明漏服的真实后果，再决定产品为谁做、做成什么样。",
+    [("我的角色", "问卷、需求整理、目标用户与核心功能判断、展板"),
+     ("团队", "4 人课程项目；硬件、代码与小程序主要由队友完成"),
+     ("结果", "课程成绩 A")],
+    b2,
+    [("约 120", "份", "问卷", "覆盖老人与社区工作人员"),
+     ("8-10", "人", "访谈", "记录由队友整理"),
+     ("4", "人", "团队", "硬件与代码由队友主要完成"),
+     ("A", "", "课程成绩", "唯一可核对的量化结果")],
+    "边界：旧简历里的 5 人、180+、20+、96%、99 元等数字未核实，不采用；硬件与小程序的成果不属于我个人；没有老人长期测试，不宣称“已验证有效”。",
+    "work-journey.html", "work-campus.html")
+
+# 03 宠物殡葬
+b3 = bleed("assets/img/journey/price.jpg", "服务与价格 · 桌面端", True)
+b3 += '<div class="wrap"><div class="lead-block rv"><p>网站要做的不是放大悲伤，而是减少“下一步该做什么”的不确定。</p></div></div>'
+b3 += '<div class="wrap">'
+b3 += duo("先定语气，再定视觉", [
+    "“最后一程”不是真正离开，而是换一种方式继续陪伴。所以避开“殡葬”“火化”这类直接词，也不用过度柔软的词——用力方向不对，就会变成消费悲伤。",
+    "视觉从金属感强、装饰多、动效多，改成低饱和暖绿、减少动态、信息先行。价格区间、包含项、取消规则放到最前。"
+], fig("assets/img/journey/home.jpg", "6/10", True, "首页 · 中文"))
+b3 += duo("3 条路径，5 步流程，6 栏导览", [
+    "路径是了解价格、预约告别、留下档案；流程是接运、整理、告别、火化、建档。",
+    "顺序本身就是一种尊重：先给价格和取消规则，再谈纪念产品。设计也不停在 Figma——预约成功、取消、异常三种状态都要有页面。"
+], fig("assets/img/journey/booking.jpg", "4/5", True, "预约流程"), True)
+b3 += mosaic([
+    ("assets/img/journey/memorial.jpg", 6, "4/3", False, "纪念空间"),
+    ("assets/img/journey/memorial-one.jpg", 6, "4/3", False, "单个纪念档案"),
+    ("assets/img/journey/shop.jpg", 12, "16/10", True, "周边定制 · 分类筛选与商品卡"),
+])
+
+# ---------------- 用户体验过程（最后一程） ----------------
+b3 += '<div class="wrap"><div class="ux-head rv">'
+b3 += '<p class="label">UX / 过程</p>'
+b3 += '<h2>怎么想到的、怎么做的、怎么考察的</h2>'
+b3 += '<p>这是《用户体验基础》的课程项目。我们没有先做页面，而是先把“人失去宠物之后到底经历了什么”拆开，再决定做什么。</p>'
+b3 += '</div></div>'
+
+b3 += '<div class="wrap"><ol class="flow flow--steps">'
+for _n, _t in [("观察", "宠物离世后的真实场景"), ("旅程", "六个阶段与情绪曲线"),
+               ("洞察", "所有痛点收成四件事"), ("定义", "POV / HMW"),
+               ("方案", "实体告别 × 数字陪伴"), ("考察", "竞品三类 + 定位")]:
+    b3 += '<li data-n="%s">%s<em>%s</em></li>' % (_n[:2], _n, _t)
+b3 += '</ol></div>'
+
+b3 += '<div class="wrap"><div class="mosaic">'
+for _f, _c in [("research.jpg", "前期调研"), ("journey-map.jpg", "用户画像与旅程图"),
+               ("lowfi.jpg", "低保真"), ("hifi.jpg", "高保真")]:
+    b3 += ('<figure class="rv" style="--span:3;--ratio:3/4">'
+           '<div class="ph"><img src="assets/img/ux/%s" alt="%s" loading="lazy"></div>'
+           '<figcaption>%s</figcaption></figure>' % (_f, _c, _c))
+b3 += '</div></div>'
+
+b3 += '<div class="wrap">'
+b3 += '<h3 class="ux-sub rv">一、怎么想到的</h3>'
+b3 += ('<div class="prose rv"><p>起点不是“做一个网站”，而是一个具体的场景：宠物离世后，主人面对的不只是一次告别，'
+       '还有此后很长一段无处安放的想念。<b>服务只处理遗体，不处理关系；纪念品是一次性的，回答不了日常的想念。</b></p></div>')
+b3 += '<ul class="block__rows">' + "".join(
+    '<li><span>%s</span><i></i><b>%s</b></li>' % (k, v) for k, v in [
+        ("旅程 01", "发现离世 —— 慌乱：不知道遗体怎么保存，深夜找不到人"),
+        ("旅程 02", "寻找服务 —— 信息黑箱：价格不公开、资质难辨，只能凭运气"),
+        ("旅程 03", "预约沟通 —— 被催促：套餐复杂、话术施压，担心隐性消费"),
+        ("旅程 04", "接运到店 —— 像处理厂：宠物被当作物品，家属被挡在流程外"),
+        ("旅程 05", "告别火化 —— 没有仪式：想说的再见，没有机会好好说"),
+        ("旅程 06", "之后的日子 —— 关系被切断：日子继续，想念没有回应"),
+    ]) + "</ul>"
+b3 += '<p class="ux-note rv">六个阶段里情绪最高、也最容易流失的一刻（MOT）是<b>遗体交接</b>：一个电话打不通，用户就换一家。</p>'
+b3 += '</div>'
+
+b3 += '<div class="wrap">'
+b3 += '<h3 class="ux-sub rv">二、怎么做的</h3>'
+b3 += ('<div class="prose rv"><p>先收窄人群：不是“所有养宠人”，而是两端——<b>25-35 岁城市白领 / 丁克</b>（接受新事物、愿意为审美付费、最怕模板感和隐私失控），'
+       '和<b>55 岁以上空巢老人</b>（陪伴时间长、日常空缺明显、由子女帮忙设置）。</p>'
+       '<p>然后写成两个具体的人：29 岁的林然说“我不需要它复活，只希望下班回家，桌面上还有它等我”；'
+       '62 岁的王阿姨说“它跟了我十二年，家里太安静了”。后面的方案都是对着这两句话改的。</p></div>')
+b3 += '<dl class="defs">' + "".join(
+    '<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in [
+        ("POV", "刚刚失去宠物的城市养宠人，需要的不是一张静态照片，也不是一个被 AI 复活的替身，而是一个像它、懂它、能在日常里继续陪伴、同时由自己掌控边界的数字存在。"),
+        ("HMW", "如何让宠物的数字形象自然进入电脑、手机与家庭，而不是变成一次沉重又尴尬的「AI 复活」？"),
+        ("方案结构", "实体服务建立信任 → 数字形象承接关系 → 周边与跨端延长陪伴 → 伦理与隐私用户可控。"),
+        ("服务流程", "接运 → 清理 → 告别 → 火化 → 建档，五步里顺手完成照片、视频、叫声与毛发的采集。"),
+    ]) + "</dl>"
+b3 += '</div>'
+
+b3 += '<div class="wrap">'
+b3 += '<h3 class="ux-sub rv">三、怎么考察的</h3>'
+b3 += ('<div class="prose rv"><p>把市面上的替代方案分成三类，看它们各自接住了哪一段：<b>传统殡葬机构</b>（实体可信，但一次性）、'
+       '<b>纪念品工作室</b>（情感符号强，但静态）、<b>线上纪念馆</b>（能记录，但不进入日常）。'
+       '三类都只解决一段，没有人接住“之后”。</p></div>')
+b3 += '<ul class="block__rows">' + "".join(
+    '<li><span>%s</span><i></i><b>%s</b></li>' % (k, v) for k, v in [
+        ("定位", "空白不在「更便宜」，在「更长久」：专属形象 × 长期陪伴"),
+        ("验证方式", "用户旅程找 MOT、竞品横比找空白、画像检验方案是否对得上真实场景"),
+        ("下一步", "12 位用户深访、3 家宠物医院合作意向、形象定制原型（计划中，尚未执行）"),
+    ]) + "</ul>"
+b3 += '<p class="ux-note rv">说明：这一版是提案阶段，深访和医院合作写在这里是<b>计划</b>，不是已完成的结果。</p>'
+b3 += '</div>'
+
+b3 += '<div class="site-entry rv"><div><p class="label">Live Site</p>'
+b3 += "<h3>最后一程 · 网站</h3>"
+b3 += "<p>PHP + SQLite 自建，含预约、纪念档案、周边与后台管理，<b>线上在跑</b>。第一次打开会先过一遍主机的安全校验，等一两秒。</p>"
+b3 += '</div><div class="site-entry__actions">'
+b3 += '<a class="site-entry__btn" href="https://hujindan.xo.je/" target="_blank" rel="noopener">打开线上网站 <span>↗</span></a>'
+b3 += '<a class="site-entry__alt" href="assets/site/lastjourney/index.html" target="_blank" rel="noopener">或看静态预览（秒开）</a>'
+b3 += '</div></div>'
+b3 += "</div>"
+case_journey = case_page(
+    "journey", "02", "宠物殡葬用户体验网站", "LAST JOURNEY",
+    "把“降低告别过程中的不确定”，翻译成命名、语气、页面和状态。",
+    [("我的角色", "品牌与用户定位、命名、语气、色彩与字体、Figma 界面"),
+     ("团队", "2 人；网页、代码与数据库由队友负责"),
+     ("状态", "10 页、中英双语、桌面端；本地部署可演示"),
+     ("网站", "PHP + MySQL 自建，可现场演示")],
+    b3,
+    [("10", "页", "桌面端网站", "中英双语"),
+     ("3", "条", "任务路径", "价格 / 预约 / 档案"),
+     ("5", "步", "核心流程", "接运到建档"),
+     ("2", "人", "团队", "网页与数据库由队友负责")],
+    "边界：不写“已上线”“已获奖”“已具备真实用户测试”；不把队友的网页、代码与数据库写成个人开发；移动端未做。",
+    "work-birthday.html", "work-medicine.html")
+
+# 04 校招生
+b4 = bleed("assets/img/campus/booth.jpg", "全年级展位 · 一对一答疑")
+b4 += '<div class="wrap"><div class="lead-block rv"><p>校园宣传不是把学校讲完，而是让学生带着自己的问题得到答案。</p></div></div>'
+b4 += '<div class="wrap">'
+b4 += duo("同一件事，做了三代", [
+    "2025 寒假第一次进班，约 40 人，用 PPT 讲学校和专业。现场提问很少，活动后关注也有限——问题不在内容不够，在单向输出没有对上学生真正想问的事。",
+    "高考后改到全年级展位做一对一答疑，再之后是校园参观接待，带学生去看数媒与视传的专业展览。看到真实作品，比听介绍更容易建立信任。"
+], fig("assets/img/campus/class.jpg", "4/3", False, "入班宣讲 · 2025 寒假"))
+b4 += duo("先列场合，再准备", [
+    "「把最美纺大带回母校」是学校招生就业处和校团委的活动。报名之后先排场合：班级宣传 ×1、年级宣传 ×2（报告厅）、校园参观 ×1，四种场合对应四种讲法。",
+    "准备是反着做的：先对接老师定时间、定场地、定流程，再按场合准备物料——进班带简章和讲解，报告厅带宣讲稿和片子，参观带路线和展签。"
+], fig("assets/img/campus/extra-2.jpg", "4/3", False, "年级宣传 · 报告厅"))
+
+b4 += duo("当天：先给数字，再讲日常", [
+    "现场是两条线并行：咨询台发简章、答疑；报告厅宣讲。学生和家长交替出现，很多人是听完宣讲再来展位问具体分数。",
+    "我们的顺序是反过来的——先给数字：分数线、往年位次、招生计划，能说的都直接说，含糊反而没人信；再讲日常：宿舍几人间、食堂好不好吃、几点上课，这些反而问得最多；最后留联系方式，方便后续跟进。"
+], fig("assets/img/campus/extra-1.jpg", "3/4", False, "咨询台 · 现场答疑"), True)
+
+b4 += duo("热闹之后，关注没有承接", [
+    "QQ 群只有约 5 人。现场是热闹的，但没有可追踪的意向收集，活动结束后也没有后续回复；高频问题也没提前整理成清单，回答质量依赖个人状态。",
+    "下一版会先做高频问题卡，在入口就发给学生，再加意向收集和后续回复，把“现场热度”变成“能跟进的名单”。"
+], fig("assets/img/campus/tour.jpg", "4/3", False, "校园参观接待"), True)
+
+b4 += "</div>"
+case_campus = case_page(
+    "campus", "04", "校招生活动", "CAMPUS",
+    "同一件事做了三代，每次改的都是沟通方式，不是宣传口径。",
+    [("我的角色", "宣讲、展位答疑、参观接待、物料、文案、现场拍照、联络"),
+     ("场景", "入班宣讲 / 全年级展位 / 校园参观接待"),
+     ("状态", "2026 寒假项目只完成现场考察，尚未执行")],
+    b4,
+    [("约 40", "人", "班级宣传", "进班讲，人少问得细"),
+     ("约 400-480", "人次", "年级宣传 ×2", "报告厅，按班级数量估算"),
+     ("300+", "人次", "现场接待", "咨询台答疑，招生办台账"),
+     ("260+", "条", "录入意向", "另有 180+ 高意向生源")],
+    "边界：校园参观人数未留档，只写“一个年级师生”；全年级 400-480 人为估算；2026 寒假项目只完成现场考察，不写成已完成活动。",
+    "work-medicine.html", "work-birthday.html")
+
+# ---------------- 其他项目（卡片 → 独立页） ----------------
+MORE_PAGES = [
+    ("01", "社会调研", "RESEARCH", "外卖员生存现状与权益保障", "work-research.html", "assets/img/research/field-1.jpg"),
+    ("02", "AI 宣传短片", "AI FILM", "两分钟 · 生成 + 剪辑", "small-ai.html", "assets/img/ai-film-poster.jpg"),
+    ("03", "2D 游戏", "LEAPFATE", "Unity · 横版解谜", "play-2d.html", "assets/img/game-poster.jpg"),
+    ("04", "黄清直贡", "BOARD GAME", "清代朝贡 · 规则与卡面", "small-board.html", "assets/img/board/board-1.jpg"),
+    ("05", "粉丝网站", "FAN SITE", "ENHYPEN · 应援网站", "small-fan.html", "assets/img/fan/fan-p1.jpg"),
+]
+more_cards = "".join(
+    """<a class="pcard pcard--sm rv" href="%(href)s">
+  <div class="pcard__media"><img src="%(img)s" alt="%(title)s" loading="lazy"></div>
+  <div class="pcard__cover">
+    <span class="pcard__no">%(no)s</span>
+    <span class="pcard__dots dots" aria-hidden="true"></span>
+    <span class="pcard__ttl">%(title)s</span>
+    <span class="pcard__en">%(en)s</span>
+  </div>
+  <p class="pcard__claim">%(claim)s</p>
+</a>""" % dict(no=no, title=title, en=en, claim=claim, href=href, img=img)
+    for no, title, en, claim, href, img in MORE_PAGES)
+
+extras_body = """
+<section class="page-head">
+  <div class="wrap">
+    <p class="label">More</p>
+    <h1>其他小项目</h1>
+    <p>五件不占主线的事，每一件都点得进去。</p>
+  </div>
+</section>
+<section class="sec sec--tight">
+  <div class="wrap">
+        <div class="pcards pcards--sm pcards--wide">%s</div>
+  </div>
+</section>
+""" % more_cards
+
+# ---------------- 三个小项目页 ----------------
+small_ai = """
+<section class="page-head">
+  <div class="wrap">
+    <p class="label">Film</p>
+    <h1>AI 宣传短片</h1>
+    <p>1 分 54 秒。脚本、分镜、剪辑自己来，画面用 AI 生成。</p>
+  </div>
+</section>
+<section class="sec sec--tight">
+  <div class="wrap">
+    <figure class="film">
+      <video src="assets/video/ai-film.mp4" poster="assets/img/ai-film-poster.jpg" controls preload="metadata" playsinline></video>
+    </figure>
+    <div class="prose" style="margin-top:32px">
+      <p>先定节奏，再补镜头：把两分钟拆成五段，每段一句旁白，然后按句子生成画面，最后统一调色和配乐。</p>
+      <p><b>边界：</b>画面是 AI 生成的，不是实拍；分镜、剪辑、配乐选择和成片节奏是我做的。</p>
+    </div>
+  </div>
+</section>
+"""
+
+small_board = """
+<section class="page-head">
+  <div class="wrap">
+    <p class="label">Board Game</p>
+    <h1>黄清直贡</h1>
+    <p>以清代朝贡体系为题材的桌游：三方阵营、身份反转、护送贡品入京。规则、卡面与版图从零做。</p>
+  </div>
+</section>
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="duo">
+      <div class="duo__text rv">
+        <h2>规则改了两版</h2>
+        <p>第一版节奏太慢，第二版把“抽牌”改成“换牌”，让每个人都有事做；第三版砍掉一条冗余的计分线，一局时间从 40 分钟压到 25 分钟。</p>
+        <p><b>我负责：</b>规则设计、胜负条件、卡面视觉与说明书排版。</p>
+      </div>
+      <figure class="life-item__fig rv" style="--ratio:4/3">
+        <img src="assets/img/board/board-1.jpg" alt="黄清直贡 · 版图" loading="lazy">
+      </figure>
+    </div>
+    <div class="mosaic" style="padding-top:clamp(20px,3vw,34px)">
+      <figure class="rv" style="--span:7;--ratio:3/4">
+        <div class="ph"><img src="assets/img/board/board-2.jpg" alt="黄清直贡 · 卡牌" loading="lazy"></div>
+        <figcaption>卡牌 · 身份 / 贡品 / 道具</figcaption>
+      </figure>
+      <figure class="rv" style="--span:5;--ratio:16/9">
+        <div class="ph" style="aspect-ratio:16/9"><img src="assets/img/board/board-3.jpg" alt="黄清直贡 · 细节" loading="lazy" style="object-fit:contain;background:#fff"></div>
+        <figcaption>版图细节</figcaption>
+      </figure>
+    </div>
+    <p class="limits">图片是设计稿导出，实物在下面这条里能看到尺寸对照。</p>
+  </div>
+</section>
+"""
+
+small_fan = """
+<section class="page-head">
+  <div class="wrap">
+    <p class="label">Fan Site</p>
+    <h1>ENHYPEN 应援网站</h1>
+    <p>为粉丝做的一站式信息站：6 栏导航，从低保真线框到高保真页面。</p>
+  </div>
+</section>
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="duo">
+      <div class="duo__text rv">
+        <h2>先定气质，再定版式</h2>
+        <p>粉丝站最怕做成“资料库”。所以先把 6 栏导航定死，再用线框控制信息密度，最后才做视觉——先让人看到人，再看到资料。</p>
+        <p><b>我负责：</b>信息架构、视觉风格、页面设计（Figma），从低保真线框做到高保真。</p>
+      </div>
+      <figure class="life-item__fig rv" style="--ratio:3/4">
+        <img src="assets/img/fan/fan-p1.jpg" alt="ENHYPEN 应援网站 · 首页" loading="lazy">
+      </figure>
+    </div>
+    <div class="longset" style="margin-top:clamp(24px,4vw,40px)">
+      <figure class="longfig rv"><div class="longfig__box"><img src="assets/img/fan/fan-p3.jpg" alt="组合成员" loading="lazy"></div>
+        <figcaption>组合成员 · 七人卡片，按队内定位排版（可滚动）</figcaption></figure>
+      <figure class="longfig rv"><div class="longfig__box"><img src="assets/img/fan/fan-p4.jpg" alt="音乐专辑" loading="lazy"></div>
+        <figcaption>音乐专辑 · 按时间轴排列，韩专 / 日专 / 联名分色（可滚动）</figcaption></figure>
+      <figure class="longfig rv"><div class="longfig__box"><img src="assets/img/fan/fan-p2.jpg" alt="演艺经历" loading="lazy"></div>
+        <figcaption>演艺经历 · 从 I-LAND 成团到首张迷你专辑（可滚动）</figcaption></figure>
+      <figure class="longfig rv"><div class="longfig__box"><img src="assets/img/fan/fan-p5.jpg" alt="视频欣赏" loading="lazy"></div>
+        <figcaption>视频欣赏 · MV / 概念电影 / 个人直拍三档（可滚动）</figcaption></figure>
+      <figure class="longfig rv"><div class="longfig__box"><img src="assets/img/fan/fan-p6.jpg" alt="主要成就" loading="lazy"></div>
+        <figcaption>主要成就 · 榜单成绩与奖项时间线（可滚动）</figcaption></figure>
+    </div>
+    <p class="limits">六栏导航：首页 / 演艺经历 / 组合成员 / 视频欣赏 / 音乐专辑 / 主要成就。截图从 Figma 导出的 PDF 转的。</p>
+  </div>
+</section>
+"""
+
+# ---------------- 社会调研 ----------------
+r1 = '<div class="wrap"><div class="lead-block rv"><p>先把问卷做对，再谈结论。68 份发出、49 份有效，样本不大，所以每一条都标清楚分母。</p></div></div>'
+r1 += '<div class="wrap">'
+r1 += duo("怎么做的", [
+    "发问卷 68 份，回收有效问卷 49 份；和 5 位一线骑手面对面聊过；实地走了 3 个外卖站点，看站点怎么管人、骑手在哪儿等单。",
+    "三种方法互相校验：问卷看比例，访谈看原因，走访看现场。三个都不成立的判断，我们不写进结论。"
+], fig("assets/img/research/field-2.jpg", "4/3", False, "走访现场"))
+r1 += duo("看到的三件事", [
+    "收入靠时间换：月均 5800 元，67.5% 的人日均工作超过 10 小时，平台抽成 20%-30%。",
+    "保障是短板：职工养老参保率 18.7%、医保 15.3%；63.5% 的人出过交通事故或安全事故，68.5% 有颈椎、腰椎或肠胃的职业病。",
+    "算法在控制节奏：76.8% 的人认为算法对工作“影响很大”，配送时限被不断压缩，超时和差评直接扣钱。"
+], fig("assets/img/research/field-3.jpg", "3/4", False, "骑手访谈"), True)
+r1 += mosaic([
+    ("assets/img/research/field-4.jpg", 6, "3/4", False, "调研记录 01"),
+    ("assets/img/research/field-6.jpg", 6, "4/3", False, "调研记录 02 · 社区走访实拍"),
+])
+r1 += duo("最后的结论", [
+    "劳动关系认定难、社保制度适配不足、算法管理缺乏规制、维权渠道组织性弱——四个问题互相咬合，单独补一个都解决不了。",
+    "这份报告在课上做了汇报，我负责汇报与整合。"
+], fig("assets/img/research/field-1.jpg", "3/4", False, "汇报材料"))
+r1 += "</div>"
+
+case_research = case_page(
+    "research", "05", "外卖员生存现状与权益保障", "RESEARCH",
+    "样本不大，但每一条都标清分母；看完能说清楚这群人卡在哪。",
+    [("我的角色", "问卷与访谈参与、资料整合、课堂汇报"),
+     ("团队", "5 人小组"),
+     ("方法", "问卷 68 份 / 有效 49 份 · 访谈 5 人 · 走访 3 个站点")],
+    r1,
+    [("68", "份", "发出问卷", "有效回收 49 份"),
+     ("5", "位", "深度访谈", "一线骑手"),
+     ("3", "个", "实地走访", "外卖站点"),
+     ("76.8", "%", "认为算法影响很大", "自填问卷口径")],
+    "边界：49 份有效样本只能说明这批受访者的情况，不代表全体外卖员；比例均为自填问卷结果；报告为课程作业，未发表。",
+    "work-campus.html", "extras.html", False)
+
+# ---------------- 关于 ----------------
+about_body = """
+<section class="page-head">
+  <div class="wrap about-top">
+    <div>
+      <p class="label">About</p>
+      <h1>关于我</h1>
+      %(spark)s
+    </div>
+    <figure class="about-portrait">
+      <span class="tape"></span>
+      <img src="assets/img/portrait-about.jpg" alt="胡瑾丹">
+    </figure>
+  </div>
+</section>
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="prose">
+      <p>我是胡瑾丹，武汉纺织大学数字媒体艺术。<b>做活动、做内容</b>，习惯把一件事从“有个想法”推到“现场能跑起来”。</p>
+      <p>这个作品集里的四个项目，看起来分属不同领域：生日应援、智能药盒、宠物殡葬网站、校招生活动。但对我来说是同一套动作——先搞清楚要对谁负责，再定范围和取舍，最后在看得到结果的地方交付。</p>
+      <p>我做过的活动里，最长的一段是两年的生日主题咖啡厅：从主题、物料、预算到场地低消，都是自己盯下来的。最像研究的一段是智能药盒：约 120 份问卷、8-10 人访谈，最后只换回一句判断。</p>
+    </div>
+    <div class="trio">
+      <article class="rv"><h3>用户验证</h3><p>先看场景、频次和后果，再看功能。愿意为一句判断花掉两周时间。</p></article>
+      <article class="rv" style="--d:90ms"><h3>策略转译</h3><p>把感受变成主题、命名、语气和视觉方向，而不是“我喜欢这个风格”。</p></article>
+      <article class="rv" style="--d:180ms"><h3>统筹落地</h3><p>预算、人数、供应商、低消，都要做成一张能核对的表。</p></article>
+    </div>
+    <div class="prose" style="margin-top:clamp(26px,4vw,40px)">
+      <p><b>本科 · 数字媒体艺术（2024—2028）</b>。主修用户体验、创新创业项目、视频剪辑与声音技术、视觉设计、网页设计与开发、计算机系统、摄影摄像技术、3D 建模与动画、叙事设计。</p>
+      <p><b>社区志愿服务（2024.9 — 至今）</b>：每年参与社区志愿活动，慰问老人、协助组织文艺演出与运动会。</p>
+    </div>
+    <h3 class="ux-sub rv" style="border-bottom:1px solid var(--hair);padding-bottom:10px">技能</h3>
+    <div class="skills">
+      <article class="rv">
+        <h4>内容与短视频</h4>
+        <p>脚本撰写、文案创作；剪映、AIGC 视频工具。可独立完成宣传短片的策划 — 素材 — 剪辑全流程。</p>
+      </article>
+      <article class="rv" style="--d:60ms">
+        <h4>视觉物料</h4>
+        <p>Figma、PS、Procreate、醒图。独立制作海报、宣传配图等新媒体物料。</p>
+      </article>
+      <article class="rv" style="--d:120ms">
+        <h4>活动运营</h4>
+        <p>线下活动全案策划与落地、主题构思、成本管控、供应商对接、社群运营、宣传引流、活动复盘与数据分析。</p>
+      </article>
+      <article class="rv" style="--d:180ms">
+        <h4>办公工具</h4>
+        <p>Word、Excel、PPT。擅长整理、数据统计、输出汇报材料。</p>
+      </article>
+    </div>
+
+    <div class="rows">
+      <li><span>在做的事</span><i></i><b>活动策划、品牌内容、校园项目、网页设计</b></li>
+      <li><span>擅长的</span><i></i><b>把模糊需求变成范围、清单和现场流程</b></li>
+      <li><span>课程重点</span><i></i><b>用户体验 · 网页设计与开发 · 视频剪辑 · 3D 建模</b></li>
+      <li><span>宣传与招募</span><i></i><b>活动前期宣传、推广、招募经验，能独立写文案</b></li>
+      <li><span>沟通与协作</span><i></i><b>擅长表达与倾听，能快速理解需求并准确传达</b></li>
+      <li><span>执行与复盘</span><i></i><b>全流程策划执行，能对活动效果做数据分析与总结</b></li>
+      <li><span>团队</span><i></i><b>擅长团队合作和沟通</b></li>
+      <li><span>微信</span><i></i><b>huurita_04</b></li>
+      <li><span>邮箱</span><i></i><b>850515511@qq.com</b></li>
+    </div>
+  </div>
+</section>
+""" % dict(spark=flower(28, "#E9C6C2", "right:8%;top:34%"))
+
+# ---------------- 生活 ----------------
+LIFE = [
+    ("旅行", "assets/img/life/travel.jpg", "3/4", [
+        "我很享受在路上探索的过程，也曾独自出国旅行。比起打卡热门景点，我更愿意走进当地街巷，观察不一样的风土人情，感受不同地域的语言、习俗与生活节奏。",
+        "旅行对我而言不只是放松，更是打开感官的方式：去留意环境里的声音、色彩与氛围，接纳差异，收集细碎又鲜活的体验。这些经历也慢慢养成了我愿意主动观察、包容多元视角的习惯，常常能从陌生的环境里获得新的灵感。",
+    ]),
+    ("演唱会", "assets/img/life/concert.jpg", "4/3", [
+        "我很喜欢去现场看演唱会，偏爱沉浸式的现场氛围。当灯光、舞台、人声和观众的呐喊交织在一起，声音不再只是单向的播放，而是所有人共同构成的一场流动的感官体验。",
+        "置身其中，能清晰感受到情绪的共振，体会视听配合带来的感染力。我会留意舞台调度、光影设计和声音的表达，这份对现场感官的敏感，也潜移默化影响着我看待创作、氛围叙事的思路，习惯去思考如何调动情绪、传递感受。",
+    ]),
+    ("美食", "assets/img/life/food.jpg", "3/4", [
+        "美食是我感知生活很重要的方式。我喜欢尝试各地风味，不只是品尝味道，也好奇一道食物背后的地域习惯、食材特点与制作思路。",
+        "无论是街边简单的小吃，还是精心搭配的料理，都藏着当地人的生活智慧。我享受味觉带来的惊喜，也愿意慢慢体会不同风味层次之间的平衡。在品尝和了解美食的过程里，我学会细致分辨感受，慢慢养成耐心感知、品味细节的习惯，也常常从烟火气里找到松弛的灵感。",
+    ]),
+    ("影视与综艺", "assets/img/life/tv.jpg", "3/4", [
+        "我习惯持续关注电影、剧集与各类综艺，不只是休闲观看，更会留意平台风向、大众讨论热点和用户情绪。",
+        "爱刷短视频，关注娱乐热点，长期沉浸在文娱内容里，让我保持较好的网感，熟悉不同圈层的表达、流行梗与话题逻辑，擅长捕捉容易引发共鸣的内容切口。",
+        "我会主动观察爆款内容的叙事节奏、话题引爆点，理解观众喜好差异——这份对流行趋势的敏感度，可以支撑热点跟进、选题策划和内容互动类的运营工作。",
+    ]),
+    ("养宠", "assets/img/life/pet.jpg", "3/4", [
+        "我家里有一只小狗叫俏俏，今年已经十一岁了。长久的陪伴让我们之间形成了独有的默契，看着它慢慢变老，我学着耐心、细心地照顾它，留意它情绪和身体上细微的变化。",
+        "俏俏是我生活里很温柔的一部分，它教会我责任、共情与柔软。和它相处的日常安静又治愈，也让我更擅长观察微小的情绪信号，懂得去理解和照顾身边生命的感受，这份温柔也延伸到我看待事物、进行创作的心态里。",
+    ]),
+]
+
+def life_item(name, src, ratio, paras, idx):
+    ps = "".join("<p>%s</p>" % x for x in paras)
+    return """<article class="life-item rv">
+  <figure class="life-item__fig" style="--ratio:%s">
+    <img src="%s" alt="%s" loading="lazy">
+  </figure>
+  <div class="life-item__text">
+    <h2>%s</h2>
+    %s
+  </div>
+</article>""" % (ratio, src, name, name, ps)
+
+life_items = "".join(life_item(*x, i) for i, x in enumerate(LIFE))
+
+life_body = """
+<section class="page-head">
+  <div class="wrap">
+    <p class="label">Life</p>
+    <h1>生活</h1>
+  </div>
+</section>
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="life-list">%s</div>
+  </div>
+</section>
+""" % life_items
+
+# ---------------- 联系 ----------------
+contact_body = """
+<section class="page-head">
+  <div class="wrap">
+    <p class="label">Contact</p>
+    <h1 class="big-line" style="margin-top:16px">请联系我吧</h1>
+    <ul class="contact-list rv">
+      <li><span>WECHAT</span><i class="dots-line"></i><b>huurita_04</b></li>
+      <li><span>EMAIL</span><i class="dots-line"></i><a href="mailto:850515511@qq.com"><b>850515511@qq.com</b></a></li>
+      <li><span>PHONE</span><i class="dots-line"></i><a href="tel:18327041204"><b>183 2704 1204</b></a></li>
+      <li><span>PDF</span><i class="dots-line"></i><b style="color:var(--gray)">15 页版 · 可另发</b></li>
+    </ul>
+  </div>
+</section>
+"""
+
+
+game_body = """
+<section class="page-head">
+  <div class="wrap">
+    <p class="label">Game</p>
+    <h1>LeapFate</h1>
+    <p>Unity 做的横版解谜，课程项目。下面可以先看演示；如果导出过 WebGL 构建，会直接变成可玩的。</p>
+  </div>
+</section>
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="stage" id="stage">
+      <div class="stage__poster" id="poster" style="background-image:linear-gradient(rgba(36,31,29,.35),rgba(36,31,29,.55)),url(assets/img/game-poster.jpg);background-size:cover;background-position:center">
+        <p class="stage__kicker">UNITY · 2D · 可玩</p>
+        <button class="stage__play" id="btnPlay" aria-label="开始试玩"><span>▶</span></button>
+        <p class="stage__hint" id="hint">开始试玩</p>
+      </div>
+    </div>
+    <div class="stage__actions">
+      <button class="stage__btn" id="btnVideo">看演示视频</button>
+      <button class="stage__btn stage__btn--plain" id="btnGame">直接载入游戏</button>
+    </div>
+    <p class="limits" id="stageNote">
+      提示：Unity 的 WebGL 构建不能直接双击打开（浏览器会拦 .wasm），双击文件夹里的
+      <b>启动本地预览.bat</b>，或者在线上托管后访问。没有 WebGL 构建时，这里只播演示视频。
+    </p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var BUILD = "games/leapfate/index.html";
+  var VIDEO = "assets/video/leapfate.mp4";
+  var stage = document.getElementById("stage");
+  var hint = document.getElementById("hint");
+  var note = document.getElementById("stageNote");
+
+  function clearStage() { stage.innerHTML = ""; }
+
+  function playVideo() {
+    clearStage();
+    var v = document.createElement("video");
+    v.src = VIDEO; v.controls = true; v.autoplay = true; v.playsInline = true;
+    v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000";
+    stage.appendChild(v);
+    note.innerHTML = "这是游戏录屏。想看真的可玩版本，需要把 Unity 的 WebGL 构建导出到 <b>games/leapfate/</b>。";
+  }
+
+  function loadGame() {
+    if (location.protocol === "file:") {
+      hint.textContent = "本地双击打不开，先运行 启动本地预览.bat";
+      note.innerHTML = "Unity 的 WebGL 构建在 <b>file://</b> 下跑不起来（浏览器限制）。双击文件夹里的 <b>启动本地预览.bat</b>，等它提示后再打开 http://localhost:8000/play-2d.html。";
+      return;
+    }
+    clearStage();
+    var f = document.createElement("iframe");
+    f.src = BUILD;
+    f.title = "LeapFate";
+    f.allow = "fullscreen; autoplay";
+    f.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0";
+    stage.appendChild(f);
+    note.innerHTML = "第一次加载要下十几兆，耐心等一下。全屏可以点游戏画面右下角。";
+  }
+
+  function checkBuild() {
+    return fetch(BUILD).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+
+  function tryPlay() {
+    hint.textContent = "正在检查构建…";
+    checkBuild().then(function (ok) {
+      if (ok) { loadGame(); }
+      else {
+        hint.textContent = "还没导出 WebGL 构建，先看演示";
+        note.innerHTML = "没找到 <b>games/leapfate/index.html</b>。想看可玩版本，把 Unity 导出的 WebGL 构建放进那个文件夹就行；现在先给你看演示视频。";
+        playVideo();
+      }
+    });
+  }
+
+  document.getElementById("btnPlay").addEventListener("click", tryPlay);
+  document.getElementById("btnVideo").addEventListener("click", playVideo);
+  document.getElementById("btnGame").addEventListener("click", loadGame);
+})();
+</script>
+"""
+
+# ---------------- 写文件 ----------------
+game_page = page("LeapFate · 胡瑾丹", "extras", game_body, "Unity 2D 小游戏 LeapFate")
+pages = {
+    "index.html": page("胡瑾丹 · 作品集", "home", home_body, "胡瑾丹的作品集：四个项目与一些别的。"),
+    "work-birthday.html": case_birthday,
+    "work-medicine.html": case_medicine,
+    "work-journey.html": case_journey,
+    "work-campus.html": case_campus,
+    "extras.html": page("其他小项目 · 胡瑾丹", "extras", extras_body),
+    "about.html": page("关于 · 胡瑾丹", "about", about_body),
+    "life.html": page("生活 · 胡瑾丹", "life", life_body),
+    "contact.html": page("联系 · 胡瑾丹", "contact", contact_body),
+    "play-2d.html": game_page,
+    "work-research.html": case_research,
+    "small-ai.html": page("AI 宣传短片 · 胡瑾丹", "extras", small_ai),
+    "small-board.html": page("桌游 · 胡瑾丹", "extras", small_board),
+    "small-fan.html": page("ENHYPEN 粉丝站 · 胡瑾丹", "extras", small_fan),
+}
+
+for name, html in pages.items():
+    io.open(os.path.join(OUT, name), "w", encoding="utf-8").write(html)
+    print("%-22s %6d bytes" % (name, len(html.encode("utf-8"))))

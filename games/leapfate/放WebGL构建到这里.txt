@@ -1,0 +1,16 @@
+把 Unity 导出的 WebGL（Web）构建放进这个文件夹，保持这样的结构：
+
+  games/leapfate/index.html
+  games/leapfate/Build/xxx.loader.js
+  games/leapfate/Build/xxx.data
+  games/leapfate/Build/xxx.framework.js
+  games/leapfate/Build/xxx.wasm
+  games/leapfate/TemplateData/...
+
+页面会自动检测到 index.html 并启用“开始试玩”。
+没有这个文件时，页面只播演示视频（assets/video/leapfate.mp4）。
+
+注意：
+1) 不能双击 index.html 打开，必须通过 http（双击 启动本地预览.bat，或部署到线上）。
+2) 压缩格式建议选 Disabled（Player Settings → Publishing Settings）。
+3) 导出路径不要带中文，先导出到 D:\LeapFateBuild 再复制过来最稳。
