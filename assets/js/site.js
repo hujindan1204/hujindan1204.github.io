@@ -314,4 +314,36 @@
     sync();
   });
 
+
+  /* --------------------------------------------------- 同页锚点跳转 */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.indexOf("#") < 0) return;
+    var parts = href.split("#");
+    var page = parts[0];
+    var id = parts[1];
+    if (!id) return;
+    var here = location.pathname.split("/").pop() || "index.html";
+    var same = !page || page === here || (page === "index.html" && here === "index.html");
+    if (!same) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    var y = Math.round(el.getBoundingClientRect().top + window.pageYOffset - 82);
+    try {
+      window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    } catch (err) {
+      window.scrollTo(0, y);
+    }
+    /* 兜底：平滑滚动被打断时直接在 600ms 后跳到位 */
+    setTimeout(function () {
+      if (Math.abs(window.pageYOffset - y) > 60) window.scrollTo(0, y);
+    }, 600);
+    if (history.replaceState) {
+      try { history.replaceState(null, "", "#" + id); } catch (err) {}
+    }
+  });
+
 })();

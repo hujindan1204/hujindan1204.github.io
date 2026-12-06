@@ -40,7 +40,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -53,7 +53,6 @@ body {
   line-height: 1.95;
   letter-spacing: 0.012em;
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
 }
 
 img {
@@ -1289,14 +1288,15 @@ body::after {
 }
 .hero__contact {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: baseline;
-  gap: 6px 10px;
+  gap: 4px 14px;
   margin-top: clamp(22px, 3.4vw, 34px);
   padding-top: 15px;
   border-top: 1px solid var(--hair);
-  max-width: 34em;
-  font-size: 12.5px;
+  max-width: none;
+  font-size: 12px;
+  white-space: nowrap;
 }
 .hero__contact span {
   font-family: var(--mono);
@@ -1307,6 +1307,7 @@ body::after {
 }
 .hero__contact b {
   font-weight: 400;
+  font-size: 12px;
   color: var(--ink-2);
   margin-right: 18px;
   letter-spacing: 0.02em;
@@ -1334,7 +1335,7 @@ body::after {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.4fr);
   gap: clamp(24px, 4.4vw, 64px);
-  align-items: end;
+  align-items: start;
 }
 .about-portrait {
   position: relative;
@@ -2652,3 +2653,12 @@ body::after {
   color: var(--choco);
 }
 .hero__btn--plain:hover { background: var(--rose); }
+
+
+/* 锚点跳转时给吸顶导航留位置 */
+.sec[id], section[id] {
+  scroll-margin-top: calc(var(--nav-h) + 14px);
+}
+@media (max-width: 700px) {
+  .hero__contact { flex-wrap: wrap; gap: 4px 10px; }
+}
