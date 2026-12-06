@@ -4,21 +4,22 @@
    ========================================================= */
 
 :root {
-  --paper: #faf7f5;
-  --paper-2: #f6f1ee;
-  --ink: #3a2a26;
-  --ink-2: #5b453f;
-  --gray: #a08a7e;
-  --hair: #e7dbd7;
-  --rose: #f3dedd;
-  --accent: #c4787f;
-  --pink: #d99aa0;
-  --sage: #d8c9c1;
-  --sky: #d8c9c1;
-  --wine: #8a5c55;
-  --butter: #f6e6bd;
-  --yellow: #e8c36a;
-  --line: #dcc5bd;
+  --paper: #f7eade;
+  --paper-2: #f2e0d3;
+  --ink: #4a3630;
+  --ink-2: #6b524a;
+  --gray: #9c8078;
+  --hair: #e3cec2;
+  --rose: #eed2cd;
+  --accent: #c07a80;
+  --pink: #d89a9a;
+  --sage: #cfc3b6;
+  --sky: #cfc3b6;
+  --wine: #8a5b5e;
+  --butter: #f0dcc0;
+  --yellow: #d8a54c;
+  --choco: #6b4632;
+  --line: #d8b9ae;
 
   --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
   --latin: "Cormorant Garamond", Georgia, serif;
@@ -2432,20 +2433,6 @@ main figure img { cursor: zoom-in; }
 }
 
 
-/* ============ 蛋糕层分隔：草莓 / 可可 / 焦糖 ============ */
-.cake-rule {
-  height: 5px;
-  border-radius: 99px;
-  background: linear-gradient(90deg,
-    var(--accent) 0 34%,
-    #6b4632 34% 67%,
-    var(--yellow) 67% 100%);
-  opacity: 0.85;
-  margin: clamp(28px, 4vw, 48px) 0 clamp(10px, 2vw, 18px);
-}
-.cake-rule--short {
-  width: clamp(90px, 12vw, 150px);
-}
 
 /* 纸上的一点糖粒纹理 */
 body::after {
@@ -2456,8 +2443,8 @@ body::after {
   z-index: 0;
   opacity: 0.5;
   background-image:
-    radial-gradient(rgba(196, 120, 127, 0.10) 1px, transparent 1.4px),
-    radial-gradient(rgba(58, 42, 38, 0.07) 1px, transparent 1.4px);
+    radial-gradient(rgba(192, 122, 128, 0.07) 1px, transparent 1.4px),
+    radial-gradient(rgba(74, 54, 48, 0.05) 1px, transparent 1.4px);
   background-size: 26px 26px, 26px 26px;
   background-position: 0 0, 13px 13px;
 }
@@ -2469,4 +2456,31 @@ body::after {
   line-height: 1.85;
   color: var(--gray);
   max-width: 30em;
+}
+
+
+/* ============ 巧克力点缀：小字、编号、数字、hover ============ */
+.label,
+.pcard__no,
+.ux-sub,
+.ai-note__label,
+.mini-side__lead,
+.hero__mark,
+.sec-note {
+  color: var(--choco) !important;
+}
+.nums .num,
+.nums b {
+  color: var(--choco);
+}
+.pcard:hover .pcard__cover {
+  border-color: var(--choco);
+}
+.pcard--sm .pcard__dots {
+  background-image: radial-gradient(rgba(107, 70, 50, 0.45) 2.2px, transparent 2.4px);
+}
+.longfig figcaption,
+.shot-duo figcaption {
+  color: var(--choco);
+  opacity: 0.8;
 }
