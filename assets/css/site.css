@@ -48,7 +48,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 15px;
   line-height: 1.95;
   letter-spacing: 0.012em;
@@ -123,6 +123,7 @@ body::after {
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--gray);
+  font-weight: 500;
 }
 .label::before {
   content: "";
@@ -334,7 +335,7 @@ body::after {
 }
 .hero h1 {
   font-family: var(--serif);
-  font-weight: 200;
+  font-weight: 400;
   font-size: clamp(38px, 6vw, 84px);
   line-height: 1.18;
   letter-spacing: 0.01em;
@@ -344,7 +345,7 @@ body::after {
   display: block;
   font-family: var(--latin);
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 0.3em;
   letter-spacing: 0.26em;
   color: var(--accent);
@@ -409,7 +410,7 @@ body::after {
 }
 .sec-head h2 {
   font-family: var(--serif);
-  font-weight: 200;
+  font-weight: 400;
   font-size: clamp(24px, 3.2vw, 36px);
   line-height: 1.4;
   margin-top: 12px;
@@ -480,7 +481,7 @@ body::after {
 }
 .card__title {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(19px, 2.2vw, 25px);
   letter-spacing: 0.02em;
   line-height: 1.5;
@@ -539,7 +540,7 @@ body::after {
 }
 .shortcut b {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(17px, 1.9vw, 21px);
 }
 .shortcut span {
@@ -571,7 +572,7 @@ body::after {
 }
 .case__head h1 {
   font-family: var(--serif);
-  font-weight: 200;
+  font-weight: 400;
   font-size: clamp(30px, 4.6vw, 58px);
   line-height: 1.24;
   letter-spacing: 0.01em;
@@ -588,7 +589,7 @@ body::after {
 }
 .case__claim {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(14px, 1.7vw, 18px);
   line-height: 1.9;
   color: var(--ink-2);
@@ -649,7 +650,7 @@ body::after {
 }
 .lead-block p {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(17px, 2.2vw, 24px);
   line-height: 1.85;
   color: var(--ink);
@@ -667,7 +668,7 @@ body::after {
 }
 .duo__text h2 {
   font-family: var(--serif);
-  font-weight: 200;
+  font-weight: 400;
   font-size: clamp(20px, 2.4vw, 30px);
   line-height: 1.6;
   margin-bottom: 14px;
@@ -770,14 +771,14 @@ body::after {
   align-items: baseline;
   gap: 4px;
   font-family: var(--serif);
-  font-weight: 200;
+  font-weight: 400;
   font-size: clamp(24px, 3vw, 36px);
   line-height: 1.15;
 }
 .nums b small {
   font-family: var(--sans);
   font-size: 10px;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--gray);
 }
 .nums span {
@@ -839,7 +840,7 @@ body::after {
 }
 .next strong {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(16px, 1.9vw, 22px);
 }
 .next a:last-child {
@@ -853,7 +854,7 @@ body::after {
 }
 .page-head h1 {
   font-family: var(--serif);
-  font-weight: 200;
+  font-weight: 400;
   font-size: clamp(30px, 4.4vw, 56px);
   line-height: 1.25;
   margin: 14px 0 12px;
@@ -911,7 +912,7 @@ body::after {
   opacity: 0.5;
 }
 .rows li b {
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink-2);
 }
 
@@ -973,7 +974,7 @@ body::after {
 }
 .extra b {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(16px, 1.8vw, 20px);
   line-height: 1.5;
 }
@@ -1032,7 +1033,7 @@ body::after {
 }
 .life h3 {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(18px, 2vw, 22px);
   margin-top: 14px;
 }
@@ -1046,7 +1047,7 @@ body::after {
 /* 联系 */
 .big-line {
   font-family: var(--serif);
-  font-weight: 200;
+  font-weight: 400;
   font-size: clamp(24px, 3.6vw, 44px);
   line-height: 1.55;
   max-width: 20em;
@@ -1076,7 +1077,7 @@ body::after {
   min-width: 64px;
 }
 .contact-list b {
-  font-weight: 300;
+  font-weight: 400;
   font-size: 14px;
   letter-spacing: 0.02em;
 }
@@ -1305,7 +1306,7 @@ body::after {
   margin-right: 2px;
 }
 .hero__contact b {
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink-2);
   margin-right: 18px;
   letter-spacing: 0.02em;
@@ -1375,7 +1376,7 @@ body::after {
 }
 .life-item__text h2 {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(22px, 2.6vw, 30px);
   margin-bottom: 12px;
   letter-spacing: 0.04em;
@@ -1571,6 +1572,7 @@ body::after {
   font-size: 9.5px;
   letter-spacing: 0.16em;
   color: var(--gray);
+  font-weight: 500;
 }
 .pcard__no {
   left: clamp(18px, 2.2vw, 28px);
@@ -1609,7 +1611,7 @@ body::after {
 .pcard__ttl {
   position: relative;
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(21px, 2.5vw, 30px);
   line-height: 1.35;
   letter-spacing: 0.02em;
@@ -1857,7 +1859,7 @@ body::after {
 }
 .longset-head h2 {
   font-family: var(--serif);
-  font-weight: 200;
+  font-weight: 400;
   font-size: clamp(20px, 2.4vw, 30px);
   line-height: 1.6;
   margin-bottom: 12px;
@@ -1908,7 +1910,7 @@ body::after {
 /* 首屏主句 */
 .hero__line {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(17px, 1.9vw, 23px);
   line-height: 1.85;
   letter-spacing: 0.02em;
@@ -1938,7 +1940,7 @@ body::after {
 }
 .more-entry h2 {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(22px, 2.8vw, 32px);
   margin: 10px 0 8px;
 }
@@ -2009,7 +2011,7 @@ body::after {
 }
 .site-entry h3 {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(18px, 2.2vw, 24px);
   margin: 8px 0;
 }
@@ -2055,7 +2057,7 @@ body::after {
 }
 .ux-head h2 {
   font-family: var(--serif);
-  font-weight: 200;
+  font-weight: 400;
   font-size: clamp(22px, 2.8vw, 34px);
   line-height: 1.5;
   margin: 12px 0;
@@ -2289,7 +2291,7 @@ main figure img { cursor: zoom-in; }
 .mini-head { max-width: 42em; padding: clamp(28px, 4vh, 48px) 0 0; }
 .mini-head h3 {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(20px, 2.4vw, 28px);
   margin: 10px 0 12px;
 }
