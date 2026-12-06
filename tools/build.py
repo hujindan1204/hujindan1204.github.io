@@ -919,7 +919,7 @@ contact_body = """
       <li><span>WECHAT</span><i class="dots-line"></i><b>huurita_04</b></li>
       <li><span>EMAIL</span><i class="dots-line"></i><a href="mailto:850515511@qq.com"><b>850515511@qq.com</b></a></li>
       <li><span>PHONE</span><i class="dots-line"></i><a href="tel:18327041204"><b>183 2704 1204</b></a></li>
-      <li><span>PDF</span><i class="dots-line"></i><b style="color:var(--gray)">15 页版 · 可另发</b></li>
+      <li><span>PDF</span><i class="dots-line"></i><b style="color:var(--gray)">16 页版 · 可另发</b></li>
     </ul>
   </div>
 </section>
