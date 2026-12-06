@@ -843,9 +843,14 @@ LIFE = [
 
 def life_item(name, src, ratio, paras, idx):
     ps = "".join("<p>%s</p>" % x for x in paras)
+    def _icon(f):
+        return '<img class="deco deco--inline" src="assets/img/deco/%s" alt="">' % f
     icons = {
-        "美食": '<img class="deco deco--inline" src="assets/img/deco/chocolate.svg" alt="">',
-        "追星": '<img class="deco deco--inline" src="assets/img/deco/strawberry.svg" alt="">',
+        "追星": _icon("strawberry.svg"),
+        "旅行": _icon("plane.svg"),
+        "影视与综艺": _icon("tv.svg"),
+        "美食": _icon("chocolate.svg"),
+        "养宠": _icon("dog.svg"),
     }
     icon = icons.get(name, "")
     return """<article class="life-item rv">
