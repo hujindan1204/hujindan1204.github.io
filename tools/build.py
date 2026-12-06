@@ -362,6 +362,12 @@ b2 += duo("先验证，再决定做什么", [
     "在睡眠夜灯、智能猫箱和智能药盒之间选了药盒：它是真实的家庭经历，也是普通需求，不需要“教育用户”。",
     "约 120 份问卷、8-10 人访谈，覆盖身边老人、社区老人和社区工作人员。最后只换来一句判断：独居、慢病、需要家属提醒的老人是主用户，而子女才是设备的安装者、设置者和监护者。"
 ], fig("assets/img/medicine/board.jpg", "5/4", True, "课程交付 · 展板"))
+b2 += ('<div class="wrap"><div class="site-entry rv"><div><p class="label">Prototype</p>'
+       '<h3>智能药盒 · 小程序原型</h3>'
+       '<p>按课程展板上的两个界面复刻：<b>药盒控制</b>（余量、温湿度、五个定时、时分设置）与<b>蓝牙配对</b>（查找设备、连接状态）。'
+       '可以真实点：连接蓝牙 → 扫描 → 连接成功，主页会显示已连接和出药余量。</p></div>'
+       '<a class="site-entry__btn" href="mini/index.html" target="_blank" rel="noopener">打开原型 <span>↗</span></a></div></div>')
+
 b2 += ('<div class="wrap"><div class="ai-note rv"><p class="ai-note__label">AI / 参与环节</p>'
        '<p><b>设计参考用了 AI</b>：展板版式、视觉方向的初稿由 AI 生成，再按课程展板的要求重排；'
        '部分资料也用它先跑一遍再人工核对。</p>'
