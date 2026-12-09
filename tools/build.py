@@ -16,7 +16,7 @@ ASSET_V = {"css": _v("assets/css/site.css"), "js": _v("assets/js/site.js")}
 """生成 v3 多页面站点"""
 import io, os
 
-OUT = r"C:\Users\huuli\Desktop\胡瑾丹_作品集_v3"
+OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "胡瑾丹"
 
 NAV = [

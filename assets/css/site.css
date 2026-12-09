@@ -2738,3 +2738,95 @@ body::after {
   line-height: 2;
 }
 .about-intro .prose p + p { margin-top: 0.9em; }
+
+
+/* =================================================================
+   v3 editorial（参考视频的排版气质：大字、紧行距、更大留白）
+   只改版式与字号，不动配色与任何文字
+   ================================================================= */
+.hero h1 {
+  font-size: clamp(50px, 8.2vw, 106px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  font-weight: 300;
+}
+.hero h1 em {
+  font-size: 0.34em;
+  letter-spacing: 0.16em;
+  display: block;
+  margin-top: 0.9em;
+}
+.hero__greet { letter-spacing: 0.3em; text-transform: uppercase; }
+.hero__sub { font-size: clamp(13px, 1.15vw, 15px); letter-spacing: 0.02em; }
+.hero__intro { max-width: 33em; line-height: 2.05; }
+
+/* 章节节奏：更长的呼吸 */
+.sec { padding: clamp(76px, 11.5vh, 156px) 0; }
+.sec--tight { padding: clamp(48px, 7vh, 92px) 0; }
+.sec-head { align-items: flex-start; margin-bottom: clamp(32px, 4.6vw, 58px); }
+.sec-head h2 {
+  font-size: clamp(28px, 4vw, 52px);
+  line-height: 1.08;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+.sec-head .label { margin-bottom: 16px; }
+.sec-note { margin-top: 16px; font-size: 13px; line-height: 1.95; }
+
+/* 卡片：更松的栅格 + 图片微缩放 */
+.pcards { gap: clamp(30px, 4.4vw, 72px); }
+.pcard { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.pcard:hover { transform: translateY(-6px); }
+.pcard__cover { border-radius: 2px; }
+.pcard__ttl {
+  max-width: none;
+  font-size: clamp(20px, 2.3vw, 27px);
+  line-height: 1.3;
+}
+.pcard__no, .pcard__year { font-size: 10px; letter-spacing: 0.2em; }
+
+/* 数字：加大，做成一栏牌 */
+.nums {
+  gap: clamp(18px, 2.6vw, 40px);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  padding: clamp(22px, 3vw, 34px) 0;
+}
+.nums b {
+  font-size: clamp(30px, 3.9vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+/* 页脚与下一页：更重的收尾 */
+.foot { padding: clamp(56px, 9vh, 104px) 0 clamp(32px, 5vh, 54px); }
+.foot__sign { font-size: clamp(22px, 3vw, 34px); }
+.next-page { padding: clamp(40px, 6vw, 72px) 0 clamp(18px, 3vw, 30px); }
+.next-page__name { font-size: clamp(28px, 4vw, 48px); }
+
+/* 链接：悬停下划线推开 */
+.foot a, .case__back, .site-entry__alt {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.45s ease, color 0.3s ease;
+}
+.foot a:hover, .case__back:hover, .site-entry__alt:hover { background-size: 100% 1px; }
+
+@media (max-width: 700px) {
+  .sec { padding: clamp(52px, 9vh, 84px) 0; }
+  .hero h1 em { letter-spacing: 0.12em; }
+  .next-page__name { font-size: 26px; }
+}
+
+.page-head h1 {
+  font-size: clamp(40px, 5.6vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  font-weight: 300;
+}
+.page-head p:not(.label) {
+  max-width: 34em;
+  line-height: 1.95;
+}
