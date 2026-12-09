@@ -981,13 +981,11 @@ matcher_body = """
       <div class="mt__row">
         <button id="run" class="mt__btn" type="button">开始比对</button>
         <button id="demo" class="mt__btn mt__btn--plain" type="button">填入一段示例</button>
-        <span class="mt__hint">纯本地运算 · 不联网 · 不收集</span>
       </div>
 
       <div id="result" class="mt__result" hidden>
-        <div class="mt__score">
-          <b id="score">0</b><span>%</span>
-        </div>
+        <b id="score">0</b><span>%</span>
+          <small id="meta" class="mt__meta"></small>
         <div id="bars" class="mt__bars"></div>
         <div class="mt__block">
           <h3>命中的关键词</h3>
@@ -1058,12 +1056,26 @@ matcher_body = """
 
   function norm(t) { return (t || "").toLowerCase(); }
 
+  /* 英文缩写（sql / ps / excel…）要求词边界，避免 MySQL 命中 sql */
+  function hitOf(syn, t) {
+    var key = norm(syn);
+    if (!/^[a-z0-9+#./ -]+$/.test(key)) return t.indexOf(key) >= 0;
+    var i = t.indexOf(key);
+    while (i >= 0) {
+      var before = i === 0 ? "" : t.charAt(i - 1);
+      var after = i + key.length >= t.length ? "" : t.charAt(i + key.length);
+      if (!/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after)) return true;
+      i = t.indexOf(key, i + 1);
+    }
+    return false;
+  }
+
   function analyse(text) {
     var t = norm(text);
     var hit = [], gap = [], bars = {};
     HAVE.forEach(function (item) {
       var name = item[0], syn = item[1], cat = item[2];
-      var on = syn.some(function (s) { return t.indexOf(norm(s)) >= 0; });
+      var on = syn.some(function (s) { return hitOf(s, t); });
       if (on) {
         hit.push(name);
         bars[cat] = bars[cat] || { hit: 0, total: 0 };
@@ -1076,12 +1088,13 @@ matcher_body = """
       bars[cat].total += 1;
     });
     GAP.forEach(function (item) {
-      var on = item[1].some(function (s) { return t.indexOf(norm(s)) >= 0; });
+      var on = item[1].some(function (s) { return hitOf(s, t); });
       if (on) gap.push(item[0]);
     });
-    var denom = hit.length + gap.length;
-    var score = denom ? Math.round((hit.length / denom) * 100) : 0;
-    return { hit: hit, gap: gap, bars: bars, score: score };
+    var recognized = hit.length + gap.length;
+    var denom = recognized + 3;          /* 3 = 两条清单都没覆盖到、但 JD 通常会写的要求 */
+    var score = recognized ? Math.round((hit.length / denom) * 100) : 0;
+    return { hit: hit, gap: gap, bars: bars, score: score, recognized: recognized };
   }
 
 
@@ -1101,6 +1114,12 @@ matcher_body = """
     });
     document.getElementById("bars").innerHTML = html;
 
+    var meta = document.getElementById("meta");
+    if (meta) {
+      meta.textContent = r.recognized < 3
+        ? "只识别到 " + r.recognized + " 个要求，建议把 JD 贴完整再算"
+        : "识别到 " + r.recognized + " 个要求：" + r.hit.length + " 个对得上，" + r.gap.length + " 个对不上";
+    }
     document.getElementById("hits").innerHTML = r.hit.length
       ? r.hit.map(function (h) { return '<span class="mt__chip">' + h + "</span>"; }).join("")
       : '<span class="mt__empty">没有命中，试试贴得更完整一点。</span>';
