@@ -25,6 +25,7 @@ NAV = [
     ("works.html", "主要项目", "works"),
     ("extras.html", "其他", "extras"),
     ("life.html", "生活", "life"),
+    ("matcher.html", "小工具", "tools"),
     ("contact.html", "联系", "contact"),
 ]
 
@@ -960,11 +961,177 @@ works_body = """
 </section>
 """ % dict(main=main_cards)
 
+
+matcher_body = """
+<section class="page-head">
+  <div class="wrap">
+    <p class="label">Tool / 01</p>
+    <h1>JD 匹配器</h1>
+    <p>把招聘要求粘进来，看看我的经历和它重合多少。全部在浏览器里算，不上传、不保存。</p>
+  </div>
+</section>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="mt">
+      <label class="mt__label" for="jd">职位描述</label>
+      <textarea id="jd" class="mt__input" rows="10" placeholder="把 JD 粘到这里，例如：负责内容运营，策划选题与活动，分析数据，维护社群……"></textarea>
+      <div class="mt__row">
+        <button id="run" class="mt__btn" type="button">开始比对</button>
+        <button id="demo" class="mt__btn mt__btn--plain" type="button">填入一段示例</button>
+        <span class="mt__hint">纯本地运算 · 不联网 · 不收集</span>
+      </div>
+
+      <div id="result" class="mt__result" hidden>
+        <div class="mt__score">
+          <b id="score">0</b><span>%</span>
+          <em id="verdict"></em>
+        </div>
+        <div id="bars" class="mt__bars"></div>
+        <div class="mt__block">
+          <h3>命中的关键词</h3>
+          <div id="hits" class="mt__chips"></div>
+        </div>
+        <div class="mt__block">
+          <h3>JD 里有、我这里没有的</h3>
+          <div id="gaps" class="mt__chips mt__chips--gap"></div>
+          <p id="tip" class="mt__tip"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var HAVE = [
+    ["活动策划", ["活动策划", "活动运营", "策划活动", "活动执行", "落地执行"], "活动"],
+    ["活动复盘", ["复盘", "活动总结", "数据总结"], "活动"],
+    ["预算与成本", ["预算", "成本管控", "成本控制", "控本"], "活动"],
+    ["供应商对接", ["供应商", "对接供应商", "物料供应商"], "活动"],
+    ["物料统筹", ["物料", "物料统筹", "物料的"], "活动"],
+    ["社群运营", ["社群", "社群运营", "私域社群", "粉丝群"], "内容"],
+    ["内容策划", ["内容策划", "选题", "话题策划", "内容规划"], "内容"],
+    ["文案撰写", ["文案", "撰写", "文案能力"], "内容"],
+    ["短视频", ["短视频", "视频剪辑", "剪辑", "短片"], "内容"],
+    ["分镜脚本", ["分镜", "脚本", "脚本策划"], "内容"],
+    ["社交媒体", ["小红书", "抖音", "微博", "社交平台", "新媒体"], "内容"],
+    ["用户调研", ["用户调研", "问卷", "访谈", "用户访谈"], "研究"],
+    ["用户画像", ["用户画像", "画像", "人群画像"], "研究"],
+    ["竞品分析", ["竞品", "竞品分析", "行业分析"], "研究"],
+    ["需求拆解", ["需求分析", "需求拆解", "需求梳理"], "研究"],
+    ["产品定位", ["产品定位", "定位", "目标用户"], "研究"],
+    ["Figma", ["figma"], "工具"],
+    ["Photoshop", ["photoshop", "ps", "修图"], "工具"],
+    ["剪映", ["剪映"], "工具"],
+    ["SQL", ["sql", "取数", "数据库查询"], "数据"],
+    ["Excel 透视表", ["透视表", "excel", "vlookup", "表格"], "数据"],
+    ["数据统计", ["数据统计", "数据分析", "数据整理", "埋点数据"], "数据"],
+    ["AI 工具", ["ai工具", "ai 工具", "aigc", "chatgpt", "deepseek", "生成式"], "AI"],
+    ["项目管理", ["项目管理", "推进", "统筹", "协调"], "活动"],
+    ["跨部门沟通", ["跨部门", "沟通协调", "协作"], "活动"]
+  ];
+
+  var GAP = [
+    ["直播", ["直播"]],
+    ["投放/信息流", ["信息流", "投放", "sem", "竞价", "广告投放"]],
+    ["SEO/内容分发", ["seo", "搜索引擎优化"]],
+    ["KOL 媒介采购", ["媒介采购", "kol 采购", "达人招募", "mcn"]],
+    ["用户增长模型", ["增长黑客", "用户增长模型", "aarrr", "留存曲线"]],
+    ["A/B 实验", ["a/b", "ab测试", "ab 实验", "实验设计"]],
+    ["增长数据平台", ["tableau", "powerbi", "power bi", "神策", "growingio"]],
+    ["Python 分析", ["python", "pandas", "爬虫"]],
+    ["Axure/原型工具", ["axure", "墨刀", "sketch"]],
+    ["动效/三维", ["after effects", "ae动效", "c4d", "blender", "动效设计"]],
+    ["手绘插画", ["手绘", "插画", "板绘"]],
+    ["H5 开发", ["h5", "小程序开发", "前端开发"]],
+    ["英语工作语言", ["英语流利", "英语可作为工作语言", "雅思", "托福", "cet-6", "六级"]]
+  ];
+
+  var jd = document.getElementById("jd");
+  var run = document.getElementById("run");
+  var demo = document.getElementById("demo");
+  var result = document.getElementById("result");
+
+  var DEMO = "岗位职责：负责品牌内容运营，策划选题与话题活动，撰写文案；维护社群，提升用户活跃与留存，定期活动复盘与数据统计；配合竞品分析与用户调研，输出用户画像；熟悉小红书、抖音、微博内容风格；会 Figma、剪映，了解 AIGC 工具；有直播、信息流投放经验优先。";
+
+  function norm(t) { return (t || "").toLowerCase(); }
+
+  function analyse(text) {
+    var t = norm(text);
+    var hit = [], gap = [], bars = {};
+    HAVE.forEach(function (item) {
+      var name = item[0], syn = item[1], cat = item[2];
+      var on = syn.some(function (s) { return t.indexOf(norm(s)) >= 0; });
+      if (on) {
+        hit.push(name);
+        bars[cat] = bars[cat] || { hit: 0, total: 0 };
+        bars[cat].hit += 1;
+      }
+    });
+    HAVE.forEach(function (item) {
+      var cat = item[2];
+      bars[cat] = bars[cat] || { hit: 0, total: 0 };
+      bars[cat].total += 1;
+    });
+    GAP.forEach(function (item) {
+      var on = item[1].some(function (s) { return t.indexOf(norm(s)) >= 0; });
+      if (on) gap.push(item[0]);
+    });
+    var denom = hit.length + gap.length;
+    var score = denom ? Math.round((hit.length / denom) * 100) : 0;
+    return { hit: hit, gap: gap, bars: bars, score: score };
+  }
+
+  function verdictOf(n) {
+    if (n >= 75) return "重合度很高，简历可以直接投，重点讲项目细节。";
+    if (n >= 50) return "基本对得上，建议按 JD 顺序重排经历。";
+    if (n >= 25) return "有一部分能对上，投之前先改定位句和关键词。";
+    return "关键词重合很少，要么换岗，要么重写简历的项目描述。";
+  }
+
+  function render(r) {
+    result.hidden = false;
+    document.getElementById("score").textContent = r.score;
+    document.getElementById("verdict").textContent = verdictOf(r.score);
+
+    var order = ["内容", "活动", "研究", "工具", "数据", "AI"];
+    var html = "";
+    order.forEach(function (cat) {
+      var b = r.bars[cat];
+      if (!b || !b.total) return;
+      var pct = Math.round((b.hit / b.total) * 100);
+      html += '<div class="mt__bar"><span>' + cat + "</span>" +
+        '<i><b style="width:' + pct + '%"></b></i>' +
+        "<em>" + pct + "%</em></div>";
+    });
+    document.getElementById("bars").innerHTML = html;
+
+    document.getElementById("hits").innerHTML = r.hit.length
+      ? r.hit.map(function (h) { return '<span class="mt__chip">' + h + "</span>"; }).join("")
+      : '<span class="mt__empty">没有命中，试试贴得更完整一点。</span>';
+
+    document.getElementById("gaps").innerHTML = r.gap.length
+      ? r.gap.map(function (g) { return '<span class="mt__chip mt__chip--gap">' + g + "</span>"; }).join("")
+      : '<span class="mt__empty">没有明显缺口。</span>';
+
+    document.getElementById("tip").textContent = r.gap.length
+      ? "这些是 JD 提到、我暂时没有直接写进简历的能力。如果是硬门槛，我大概率不合适；如果是加分项，可以面谈时说清楚替代方案。"
+      : "JD 里的要求基本都能对上，值得投。";
+  }
+
+  run.addEventListener("click", function () { render(analyse(jd.value)); });
+  demo.addEventListener("click", function () { jd.value = DEMO; render(analyse(DEMO)); });
+})();
+</script>
+"""
+
 # ---------------- 写文件 ----------------
 game_page = page("LeapFate · 胡瑾丹", "extras", game_body, "Unity 2D 小游戏 LeapFate")
 pages = {
     "index.html": page("胡瑾丹 · 作品集", "home", home_body, "胡瑾丹的作品集：四个项目与一些别的。"),
     "works.html": page("主要项目 · 胡瑾丹", "works", works_body),
+    "matcher.html": page("JD 匹配器 · 胡瑾丹", "tools", matcher_body),
     "work-birthday.html": case_birthday,
     "work-medicine.html": case_medicine,
     "work-journey.html": case_journey,
