@@ -45,7 +45,6 @@
       <div id="result" class="mt__result" hidden>
         <div class="mt__score">
           <b id="score">0</b><span>%</span>
-          <em id="verdict"></em>
         </div>
         <div id="bars" class="mt__bars"></div>
         <div class="mt__block">
@@ -143,17 +142,10 @@
     return { hit: hit, gap: gap, bars: bars, score: score };
   }
 
-  function verdictOf(n) {
-    if (n >= 75) return "重合度很高，简历可以直接投，重点讲项目细节。";
-    if (n >= 50) return "基本对得上，建议按 JD 顺序重排经历。";
-    if (n >= 25) return "有一部分能对上，投之前先改定位句和关键词。";
-    return "关键词重合很少，要么换岗，要么重写简历的项目描述。";
-  }
 
   function render(r) {
     result.hidden = false;
     document.getElementById("score").textContent = r.score;
-    document.getElementById("verdict").textContent = verdictOf(r.score);
 
     var order = ["内容", "活动", "研究", "工具", "数据", "AI"];
     var html = "";
