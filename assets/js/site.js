@@ -346,4 +346,131 @@
     }
   });
 
+
+  /* ================================================================
+     motion v3：首屏入场 / 标题揭示 / 图片视差 / 滚动进度
+     全部尊重 prefers-reduced-motion
+     ================================================================ */
+  document.documentElement.classList.add("js-motion");
+
+  /* 滚动进度条 */
+  var prog = document.createElement("div");
+  prog.className = "scroll-progress";
+  prog.setAttribute("aria-hidden", "true");
+  document.body.appendChild(prog);
+
+  function paintProgress() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, Math.max(0, window.pageYOffset / h)) : 0;
+    prog.style.transform = "scaleX(" + p.toFixed(4) + ")";
+  }
+
+  /* 首屏入场：给 body 加 is-ready，CSS 负责逐行 */
+  function ready() {
+    requestAnimationFrame(function () {
+      document.body.classList.add("is-ready");
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ready);
+  } else {
+    ready();
+  }
+
+  /* 标题揭示 + 卡片错峰 */
+  var revealEls = $$(".sec-head, .page-head, .duo__text, .nums, .foot__end");
+  revealEls.forEach(function (el) { el.classList.add("m-reveal"); });
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("m-in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("m-in"); });
+  }
+
+  /* 卡片进场错峰 */
+  $$(".pcards").forEach(function (grid) {
+    $$(".pcard", grid).forEach(function (card, i) {
+      card.classList.add("m-reveal");
+      card.style.transitionDelay = (i * 90) + "ms";
+      if ("IntersectionObserver" in window) {
+        var o = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("m-in"); o.unobserve(e.target); }
+          });
+        }, { threshold: 0.08 });
+        o.observe(card);
+      } else {
+        card.classList.add("m-in");
+      }
+    });
+  });
+
+  /* 图片视差 */
+  var pImgs = $$(".bleed__img img, .life-item__fig img, .duo__fig .ph img, .ph img, .shot-strip__frame img");
+  var ticking = false;
+
+  function parallax() {
+    ticking = false;
+    var vh = window.innerHeight;
+    for (var i = 0; i < pImgs.length; i++) {
+      var img = pImgs[i];
+      var r = img.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) continue;
+      var center = r.top + r.height / 2;
+      var t = (center - vh / 2) / vh;          /* -1 .. 1 */
+      var shift = Math.max(-1, Math.min(1, t)) * -14;   /* 上下 14px */
+      img.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0) scale(1.045)";
+    }
+  }
+
+  /* 兜底：IntersectionObserver 不触发时，用几何判断补上 */
+  function revealCheck() {
+    var vh = window.innerHeight;
+    $$(".m-reveal:not(.m-in)").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92 && r.bottom > 0) el.classList.add("m-in");
+    });
+  }
+
+  function onMotionScroll() {
+    paintProgress();
+    revealCheck();
+    if (!ticking && !reduce) {
+      ticking = true;
+      requestAnimationFrame(parallax);
+    }
+  }
+
+  window.addEventListener("scroll", onMotionScroll, { passive: true });
+  window.addEventListener("resize", onMotionScroll);
+  paintProgress();
+  revealCheck();
+  if (!reduce) parallax();
+  setTimeout(revealCheck, 900);
+
+  /* 图片悬停跟随（桌面） */
+  if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    $$(".pcard").forEach(function (card) {
+      var media = $(".pcard__media, .pcard__cover", card);
+      if (!media) return;
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        media.style.transform = "translate3d(" + (x * 8).toFixed(2) + "px," + (y * 8).toFixed(2) + "px,0)";
+      });
+      card.addEventListener("mouseleave", function () {
+        media.style.transform = "";
+      });
+    });
+  }
+
 })();

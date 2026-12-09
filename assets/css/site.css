@@ -2830,3 +2830,84 @@ body::after {
   max-width: 34em;
   line-height: 1.95;
 }
+
+/* =================================================================
+   motion v3（滚动与入场动效；关闭浏览器动效时自动退化为静态）
+   ================================================================= */
+.js-motion .hero__greet,
+.js-motion .hero h1,
+.js-motion .hero h1 em,
+.js-motion .hero__sub,
+.js-motion .hero__intro,
+.js-motion .hero__acts,
+.js-motion .hero__contact {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.is-ready .hero__greet { opacity: 1; transform: none; transition-delay: 0.05s; }
+body.is-ready .hero h1 { opacity: 1; transform: none; transition-delay: 0.14s; }
+body.is-ready .hero h1 em { opacity: 1; transform: none; transition-delay: 0.24s; }
+body.is-ready .hero__sub { opacity: 1; transform: none; transition-delay: 0.34s; }
+body.is-ready .hero__intro { opacity: 1; transform: none; transition-delay: 0.42s; }
+body.is-ready .hero__acts { opacity: 1; transform: none; transition-delay: 0.5s; }
+body.is-ready .hero__contact { opacity: 1; transform: none; transition-delay: 0.58s; }
+
+/* 段落 / 标题揭示 */
+.m-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.m-reveal.m-in { opacity: 1; transform: none; }
+
+/* 视差基础：图片略微放大，避免位移时露边 */
+.bleed__img img,
+.life-item__fig img,
+.duo__fig .ph img,
+.ph img,
+.shot-strip__frame img {
+  will-change: transform;
+  transition: transform 0.25s linear;
+}
+.pcard__media, .pcard__cover {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 顶部滚动进度 */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: var(--accent);
+  z-index: 60;
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-motion .hero__greet,
+  .js-motion .hero h1,
+  .js-motion .hero h1 em,
+  .js-motion .hero__sub,
+  .js-motion .hero__intro,
+  .js-motion .hero__acts,
+  .js-motion .hero__contact,
+  .m-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .bleed__img img, .life-item__fig img, .duo__fig .ph img, .ph img, .shot-strip__frame img {
+    transform: none !important;
+  }
+  .scroll-progress { display: none; }
+}
