@@ -1092,7 +1092,7 @@ matcher_body = """
       if (on) gap.push(item[0]);
     });
     var recognized = hit.length + gap.length;
-    var denom = recognized + 3;          /* 3 = 两条清单都没覆盖到、但 JD 通常会写的要求 */
+    var denom = recognized + 2;          /* 2 = 两条清单都没覆盖到、但 JD 通常会写的要求 */
     var score = recognized ? Math.round((hit.length / denom) * 100) : 0;
     return { hit: hit, gap: gap, bars: bars, score: score, recognized: recognized };
   }
