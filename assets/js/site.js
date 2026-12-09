@@ -538,24 +538,84 @@
   });
 
 
-  /* 照片堆：指针移到哪一层，哪一层翻到最前 */
+
+
+  /* ================================================================
+     照片堆 v2：默认叠放 → 悬停扇开 → 指针所在那张翻到最前
+     全部用内联样式驱动（含 important），避免层叠打架
+     ================================================================ */
   $$("[data-stack]").forEach(function (fig) {
-    var layers = $$(".stack__layer", fig);
-    layers.forEach(function (layer) {
-      layer.addEventListener("pointerenter", function () {
-        layers.forEach(function (o) { if (o !== layer) o.classList.remove("is-top"); });
-        layer.classList.add("is-top");
+    var front = $(".stack__layer--front", fig);
+    var left = $(".stack__layer--l", fig);
+    var right = $(".stack__layer--r", fig);
+    if (!front || !left || !right) return;
+    var layers = [left, right, front];
+
+    var BASE = {
+      left:  "translate3d(-6px, 8px, 0) rotate(-3.4deg) scale(0.985)",
+      right: "translate3d(6px, 5px, 0) rotate(2.8deg) scale(0.99)",
+      front: "translate3d(0, 0, 0) rotate(0deg) scale(1)"
+    };
+    var FAN = {
+      left:  "translate3d(-12%, 5%, 0) rotate(-7deg) scale(1)",
+      right: "translate3d(26%, -3%, 0) rotate(8deg) scale(1)",
+      front: "translate3d(0, -2%, 0) rotate(0.6deg) scale(1)"
+    };
+    var BACK = "translate3d(0, 5px, 0) rotate(-1.2deg) scale(0.955)";
+    var TOP  = "translate3d(0, -12px, 0) rotate(0deg) scale(1.06)";
+
+    var open = false, active = null;
+
+    function put(layer, transform, z, extra) {
+      layer.style.setProperty("transform", transform, "important");
+      layer.style.setProperty("z-index", String(z), "important");
+      layer.style.opacity = extra === "back" ? "0.9" : "1";
+      layer.style.filter = extra === "back" ? "saturate(0.94)" : "none";
+    }
+
+    function render() {
+      var key = { 0: "left", 1: "right", 2: "front" };
+      layers.forEach(function (l, i) {
+        var k = key[i];
+        if (active === l) {
+          put(l, TOP, 12);
+        } else if (active) {
+          put(l, BACK, i === 2 ? 3 : i + 1, "back");
+        } else {
+          put(l, open ? FAN[k] : BASE[k], i === 2 ? 3 : i + 1);
+        }
       });
-      layer.addEventListener("click", function (e) {
-        e.stopPropagation();
-        layers.forEach(function (o) { if (o !== layer) o.classList.remove("is-top"); });
-        layer.classList.add("is-top");
-      });
+    }
+
+    fig.addEventListener("pointerenter", function () { open = true; render(); });
+    layers.forEach(function (l) {
+      l.addEventListener("pointerenter", function () { active = l; render(); });
     });
     fig.addEventListener("pointerleave", function () {
-      layers.forEach(function (o) { o.classList.remove("is-top"); });
-      fig.classList.remove("is-open");
+      open = false; active = null; render();
     });
+
+    /* 触屏：点一下扇开，再点某张翻到最前 */
+    fig.addEventListener("click", function (e) {
+      if (e.target.closest(".stack__layer")) {
+        active = e.target.closest(".stack__layer");
+        open = true;
+      } else {
+        open = !open;
+        if (!open) active = null;
+      }
+      render();
+    });
+    fig.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open = !open;
+        if (!open) active = null;
+        render();
+      }
+    });
+
+    render();
   });
 
 })();

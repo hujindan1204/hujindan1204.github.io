@@ -3164,8 +3164,12 @@ body::before {
   border-radius: 2px;
   background: var(--paper-2);
   box-shadow: 0 18px 38px -26px rgba(58, 42, 38, 0.55);
-  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.68s ease, opacity 0.5s ease;
+  transform-origin: 50% 86%;
+  transition: transform 0.85s cubic-bezier(0.22, 1.1, 0.3, 1),
+    translate 0.85s cubic-bezier(0.22, 1.1, 0.3, 1),
+    scale 0.85s cubic-bezier(0.22, 1.1, 0.3, 1),
+    rotate 0.85s cubic-bezier(0.22, 1.1, 0.3, 1),
+    box-shadow 0.7s ease, opacity 0.45s ease, filter 0.5s ease;
   will-change: transform;
 }
 .stack__layer img {
@@ -3174,32 +3178,11 @@ body::before {
   object-fit: cover;
   display: block;
 }
-.stack__layer--l { z-index: 1; transform: translate3d(-5px, 8px, 0) rotate(-3.2deg) scale(0.985); }
-.stack__layer--r { z-index: 2; transform: translate3d(5px, 5px, 0) rotate(2.6deg) scale(0.99); }
-.stack__layer--front {
-  position: relative;
-  z-index: 3;
-  transform: translate3d(0, 0, 0) rotate(0deg);
-}
+.stack__layer--l { z-index: 1; }
+.stack__layer--r { z-index: 2; }
+.stack__layer--front { position: relative; z-index: 3; }
 .hero__portrait .tape { z-index: 4; }
 
-.hero__portrait:hover .stack__layer--l,
-.hero__portrait:focus-visible .stack__layer--l,
-.hero__portrait.is-open .stack__layer--l {
-  transform: translate3d(-12%, 5%, 0) rotate(-7deg) scale(1) !important;
-  box-shadow: 0 26px 46px -26px rgba(58, 42, 38, 0.6);
-}
-.hero__portrait:hover .stack__layer--r,
-.hero__portrait:focus-visible .stack__layer--r,
-.hero__portrait.is-open .stack__layer--r {
-  transform: translate3d(26%, -3%, 0) rotate(8deg) scale(1) !important;
-  box-shadow: 0 26px 46px -26px rgba(58, 42, 38, 0.6);
-}
-.hero__portrait:hover .stack__layer--front,
-.hero__portrait:focus-visible .stack__layer--front,
-.hero__portrait.is-open .stack__layer--front {
-  transform: translate3d(0, -2%, 0) rotate(0.6deg) !important;
-}
 
 /* 触屏没有 hover：默认只留一点边，点一下展开 */
 @media (hover: none) {
@@ -3212,11 +3195,5 @@ body::before {
 }
 
 /* 照片堆：悬停的那张翻到最前 */
-.stack__layer.is-top {
-  z-index: 12 !important;
-  transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.075) !important;
-  box-shadow: 0 34px 62px -30px rgba(58, 42, 38, 0.62) !important;
-}
-.stack__layer--front.is-top {
-  transform: translate3d(0, -10px, 0) rotate(-0.8deg) scale(1.05) !important;
-}
+
+
