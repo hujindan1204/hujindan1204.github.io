@@ -3210,3 +3210,13 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .stack__layer { transition: none; }
 }
+
+/* 照片堆：悬停的那张翻到最前 */
+.stack__layer.is-top {
+  z-index: 12 !important;
+  transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.075) !important;
+  box-shadow: 0 34px 62px -30px rgba(58, 42, 38, 0.62) !important;
+}
+.stack__layer--front.is-top {
+  transform: translate3d(0, -10px, 0) rotate(-0.8deg) scale(1.05) !important;
+}

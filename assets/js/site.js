@@ -537,4 +537,25 @@
     });
   });
 
+
+  /* 照片堆：指针移到哪一层，哪一层翻到最前 */
+  $$("[data-stack]").forEach(function (fig) {
+    var layers = $$(".stack__layer", fig);
+    layers.forEach(function (layer) {
+      layer.addEventListener("pointerenter", function () {
+        layers.forEach(function (o) { if (o !== layer) o.classList.remove("is-top"); });
+        layer.classList.add("is-top");
+      });
+      layer.addEventListener("click", function (e) {
+        e.stopPropagation();
+        layers.forEach(function (o) { if (o !== layer) o.classList.remove("is-top"); });
+        layer.classList.add("is-top");
+      });
+    });
+    fig.addEventListener("pointerleave", function () {
+      layers.forEach(function (o) { o.classList.remove("is-top"); });
+      fig.classList.remove("is-open");
+    });
+  });
+
 })();
