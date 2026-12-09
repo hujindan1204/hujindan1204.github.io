@@ -524,4 +524,17 @@
     });
   })();
 
+
+  /* 照片堆：点击 / 触屏切换展开 */
+  $$("[data-stack]").forEach(function (fig) {
+    function toggle(e) {
+      if (e) e.preventDefault();
+      fig.classList.toggle("is-open");
+    }
+    fig.addEventListener("click", toggle);
+    fig.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") toggle(e);
+    });
+  });
+
 })();

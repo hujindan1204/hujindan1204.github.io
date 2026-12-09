@@ -237,9 +237,11 @@ home_body = """
           <span>邮箱</span><b>850515511@qq.com</b>
         </div>
       </div>
-      <figure class="hero__portrait">
+      <figure class="hero__portrait" data-stack tabindex="0" aria-label="照片，悬停或点击展开">
         <span class="tape"></span>
-        <img src="assets/img/portrait-home.jpg" alt="胡瑾丹">
+        <span class="stack__layer stack__layer--l"><img src="assets/img/portrait-2.jpg" alt="" loading="lazy"></span>
+        <span class="stack__layer stack__layer--r"><img src="assets/img/portrait-3.jpg" alt="" loading="lazy"></span>
+        <span class="stack__layer stack__layer--front"><img src="assets/img/portrait-home.jpg" alt="胡瑾丹"></span>
       </figure>
     </div>
   </div>
