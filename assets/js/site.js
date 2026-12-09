@@ -473,4 +473,55 @@
     });
   }
 
+
+  /* ================================================================
+     fx v4：光标聚光 / 磁性按钮 / 点击涟漪
+     ================================================================ */
+  (function () {
+    if (reduce) return;
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    /* 首屏光标聚光 */
+    var hero = $(".hero");
+    if (hero && fine) {
+      hero.addEventListener("mousemove", function (e) {
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty("--fx-mx", ((e.clientX - r.left) / r.width * 100).toFixed(2) + "%");
+        hero.style.setProperty("--fx-my", ((e.clientY - r.top) / r.height * 100).toFixed(2) + "%");
+      });
+    }
+
+    /* 磁性按钮 */
+    if (fine) {
+      $$(".hero__btn, .hero__link, .mt__btn").forEach(function (btn) {
+        btn.addEventListener("mousemove", function (e) {
+          var r = btn.getBoundingClientRect();
+          var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+          var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+          btn.style.setProperty("--fx-tx", (dx * 9).toFixed(2) + "px");
+          btn.style.setProperty("--fx-ty", (dy * 7).toFixed(2) + "px");
+        });
+        btn.addEventListener("mouseleave", function () {
+          btn.style.setProperty("--fx-tx", "0px");
+          btn.style.setProperty("--fx-ty", "0px");
+        });
+      });
+    }
+
+    /* 点击涟漪 */
+    $$(".hero__btn, .hero__link, .mt__btn, .next-page, .site-entry__btn").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        var r = el.getBoundingClientRect();
+        var size = Math.max(r.width, r.height);
+        var span = document.createElement("span");
+        span.className = "fx-ripple";
+        span.style.width = span.style.height = size + "px";
+        span.style.left = (e.clientX - r.left) + "px";
+        span.style.top = (e.clientY - r.top) + "px";
+        el.appendChild(span);
+        setTimeout(function () { span.remove(); }, 700);
+      });
+    });
+  })();
+
 })();
